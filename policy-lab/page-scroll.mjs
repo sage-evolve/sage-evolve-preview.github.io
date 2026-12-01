@@ -64,7 +64,7 @@ export function attachStrategyScroll({host,root,controller,win=window,doc=docume
     if(!path.includes(host)){release();return;}
     if(event.defaultPrevented||event.ctrlKey||event.metaKey||!event.deltaY||Math.abs(event.deltaX)>=Math.abs(event.deltaY)){wheelIntent=null;return;}
     if(!available()){release();return;}
-    const editing=path.some(el=>el?.matches?.('.search-results,input,textarea,select,[contenteditable="true"]'));
+    const editing=path.some(el=>el?.matches?.('.search-results,.phase-picker,input,textarea,select,[contenteditable="true"]'));
     const reading=path.some(el=>el?.matches?.('.node-detail')&&el.scrollHeight>el.clientHeight+1&&(event.deltaY>0?el.scrollTop+el.clientHeight<el.scrollHeight-1:el.scrollTop>1));
     if(editing||reading){release();return;}
     const {distance,fits}=focusGeometry();

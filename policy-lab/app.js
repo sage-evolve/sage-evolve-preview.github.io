@@ -1,6 +1,7 @@
-import {nodes,mainPath,observationAnnotations} from './data.mjs';
-import {createScoreChart} from './score-chart.mjs';
+import {nodes,mainPath,observationAnnotations} from './data.mjs?v=readable-node-caption-20261201';
+import {createScoreChart} from './score-chart.mjs?v=short-node-codes-20261201';
 import {layoutTreeLabels} from './tree-labels.mjs';
+import {createAutoplayGate,playbackDelay} from './autoplay.mjs';
 
 export function mountStrategyLab(root,options={}){
 
@@ -9,14 +10,22 @@ const NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const byId=new Map(nodes.map((n,i)=>[n.id,{...n,index:i}]));
 const main=new Set(mainPath);
+const phaseNames=[...root.querySelectorAll('[data-phase]')].map(button=>button.textContent.trim());
 const colors={baseline:'#7e98bd',accepted:'#3b9582',rejected:'#c0808f',neutral:'#93a7c3',tentative:'#b79c6b',blocked:'#b89b67',checking:'#859dbc',observation:'#8da5c6'};
 const statuses={baseline:'基线',accepted:'改进',rejected:'未获支持',neutral:'未确认',tentative:'待复核',blocked:'阻塞 / 作废',checking:'复核',observation:'观测更新',planned:'待验证',published:'已发布'};
 const categories={I:{label:'改进',english:'Improvement',dot:'accepted'},U:{label:'未获支持',english:'Unsupported',dot:'rejected'},V:{label:'验证',english:'Validation',dot:'checking'},O:{label:'观测侧',english:'Observation',dot:'observation'},S:{label:'技能沉淀',english:'Skill',dot:'skill'}};
 function categoryFor(n){return n.assetEvent||n.type==='skill'?'S':n.observationRole||n.type==='observation'?'O':n.kind==='accepted'?'I':n.kind==='rejected'?'U':'V';}
-function nodeName(n,title=n.title){return categoryFor(n)+' · '+title;}
+function nodeCode(n){
+  const serial=n.id==='baseline'?'00':(n.assetEvent?n.code:n.id).match(/\d+/)?.[0]||'00';
+  const suffix=n.id.match(/^\d+([a-z]+)$/i)?.[1]||'';
+  return categoryFor(n)+String(Number(serial)).padStart(2,'0')+suffix;
+}
+function nodeName(n,title=n.title){return nodeCode(n)+' '+title;}
 const nodeElements=new Map(),edgeElements=new Map(),positions=new Map();
 const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)');
-let current=nodes.length-1,detailOpen=false,overview=true,playing=false,speed=2,timer=null,following=false,mainOnly=false,query='',expanded=false;
+const automaticEnabled=options.autoplay!==false&&!byId.has(options.initialNode);
+let automatic=automaticEnabled&&!reduceMotion.matches,previewStarted=false;
+let current=automatic?0:nodes.length-1,detailOpen=automatic,overview=!automatic,playing=false,speed=2,timer=null,following=false,mainOnly=false,expanded=false;
 let camera={x:0,y:0,scale:1},width=1100,height=550,mobile=false,pointer=null,dragged=false,wheelDelta=0;
 let bounds={left:0,right:2200,top:0,bottom:1000};
 const evidenceEdges=[];
@@ -25,7 +34,7 @@ let versionRegion,versionTitleV2,versionNoteV2;
 colors.planned='#b6a17b';
 colors.observation='#9081b3';
 colors.published='#4f947c';
-const scoreChart=createScoreChart($('score-panel'),nodes.map(n=>({...n,title:nodeName(n)})),index=>select(index));
+const scoreChart=createScoreChart($('score-panel'),nodes.map(n=>({...n,code:nodeCode(n)})),index=>select(index));
 
 function svg(tag,attrs,parent){const el=document.createElementNS(NS,tag);for(const [k,v]of Object.entries(attrs))el.setAttribute(k,v);parent?.appendChild(el);return el;}
 function layout(){
@@ -44,16 +53,15 @@ function layout(){
 function lineage(id){const set=new Set();for(let n=byId.get(id);n;n=byId.get(n.parent))set.add(n.id);return set;}
 function referencesFor(n){return [...(n.references||[]),...(n.dependsOn||[]).map(id=>({id,kind:'evidence',label:'引用冻结复评证据'}))];}
 function statusFor(n){return n.terminal?'本轮已完成':n.assetEvent==='candidate'?'候选技能':n.assetEvent==='verify'?'隔离验证通过':statuses[n.kind];}
-function matches(n){const category=categories[categoryFor(n)];return !query||[n.code,n.id,nodeName(n),category.label,category.english,n.summary,n.protocol,n.observationVersion,n.modelVersion,n.dataVersion,n.skillVersion,n.skillUse].join(' ').toLowerCase().includes(query);}
 
 function build(){
-  root.querySelector('.legend').innerHTML=Object.entries(categories).map(([code,category])=>`<span role="img" aria-label="${code}：${category.label}（${category.english}）" title="${code} · ${category.english}｜${category.label}"><i class="dot ${category.dot}" aria-hidden="true"></i>${code}</span>`).join('');
+  root.querySelector('.legend').innerHTML=Object.entries(categories).map(([code,category])=>`<span role="img" aria-label="${code} ${category.label}（${category.english}）" title="${code} · ${category.english}｜${category.label}"><i class="dot ${category.dot}" aria-hidden="true"></i><b class="legend-code">${code}</b> ${category.label}</span>`).join('');
   versionRegion=svg('rect',{class:'observation-region',rx:16},$('observation-regions'));
   versionTitleV2=svg('text',{class:'version-title version-v2'},$('observation-regions'));versionTitleV2.textContent='观测 V2';
   versionNoteV2=svg('text',{class:'version-note version-v2'},$('observation-regions'));versionNoteV2.textContent='细化错误归因 · AA-LCR 统一评分';
   for(const [i,n]of nodes.entries()){
     if(n.parent)edgeElements.set(n.id,svg('path',{class:'edge','data-edge':n.id},$('edges')));
-    const group=svg('g',{class:'tree-node'+(n.observationRole?' observation-node':'')+(n.assetEvent?' skill-node':'')+(n.terminal?' terminal-node':''),'data-node':n.id,'data-category':categoryFor(n),'data-observation-version':n.observationVersion,role:'button',tabindex:i===current?'0':'-1','aria-pressed':'false','aria-expanded':'false','aria-controls':'inspector'},$('nodes'));
+    const group=svg('g',{class:'tree-node'+(n.observationRole?' observation-node':'')+(n.assetEvent?' skill-node':'')+(n.terminal?' terminal-node':''),'data-node':n.id,'data-code':nodeCode(n),'data-category':categoryFor(n),'data-observation-version':n.observationVersion,role:'button',tabindex:i===current?'0':'-1','aria-pressed':'false','aria-expanded':'false','aria-controls':'inspector'},$('nodes'));
     svg('line',{class:'node-label-leader',hidden:''},group);
     svg('circle',{class:'node-hit'},group);svg('circle',{class:'node-ring'},group);
     if(n.observationRole)svg('polygon',{class:'node-core observation-core'+(n.observationRole==='proposal'?' observation-proposal':''),fill:n.observationRole==='upgrade'?'#eee9f7':'#fff',stroke:colors.observation},group);
@@ -87,12 +95,12 @@ function configure(){
   }
   evidenceEdges.forEach(({from,to,el})=>{const a=positions.get(from),b=positions.get(to);el.setAttribute('d',mobile?`M${a.x},${a.y} C${a.x},${b.y} ${b.x},${a.y} ${b.x},${b.y}`:`M${a.x},${a.y} C${b.x},${a.y} ${a.x},${b.y} ${b.x},${b.y}`);});
   fit();
-  if(detailOpen){camera.scale=Math.max(camera.scale,mobile?.4:.5);applyCamera();}
+  if(detailOpen&&!automatic){camera.scale=Math.max(camera.scale,mobile?.4:.5);applyCamera();}
   renderGraph();focusIfCovered();
 }
 
 function area(){
-  return mobile?{left:18,right:width-18,top:122,bottom:height-230}:{left:24,right:width-278,top:64,bottom:height-24};
+  return mobile?{left:18,right:width-18,top:166,bottom:height-230}:{left:24,right:width-278,top:64,bottom:height-24};
 }
 function fitted(){const a=area();return Math.min((a.right-a.left)/(bounds.right-bounds.left),(a.bottom-a.top)/(bounds.bottom-bounds.top));}
 function fit(){
@@ -111,14 +119,15 @@ function applyCamera(){
     label.removeAttribute('data-label-leader');
     const close=s>fitted()*1.65,selected=detailOpen&&n.id===nodes[current].id;
     const shortTitle=mobile&&!close&&!selected?({'027':'反馈诊断','028':'观测升级','skill-release':'技能发布 v1'}[n.id]||n.title):n.title;
-    label.textContent=close||selected||n.key?nodeName(n,shortTitle):'';
+    const showName=close||selected||n.key;
+    label.textContent=showName?nodeName(n,shortTitle):'';
     label.setAttribute('font-size',String((mobile?11:12)/s));
     label.style.strokeWidth=String(3/s);code.style.strokeWidth=String(2/s);
     const below=n.observationRole==='upgrade'||n.id==='027';
     const labelShift=n.id==='027'?-10:n.observationRole==='upgrade'?10:0;
     label.setAttribute('x',branch?String(12/s):String(labelShift/s));label.setAttribute('y',below?String(25/s):branch?String(-7/s):String(-15/s));label.setAttribute('text-anchor',branch?'start':'middle');
     if(below){label.setAttribute('text-anchor',n.id==='027'?'end':'start');label.setAttribute('x',String((n.id==='027'?-10:10)/s));}
-    code.textContent=n.endpoint==='start'||n.terminal?n.score.toFixed(2)+'%':n.assetEvent==='publish'?'已发布':mobile&&!close&&!n.key&&!selected?'':n.code;
+    code.textContent=n.endpoint==='start'||n.terminal?n.score.toFixed(2)+'%':n.assetEvent==='publish'?'已发布':showName||mobile&&!close&&!n.key&&!selected?'':nodeCode(n);
     code.setAttribute('font-size',String((mobile?9:11)/s));code.setAttribute('x',branch?String(12/s):'0');code.setAttribute('y',below?String(41/s):branch?String(4/s):String(22/s));code.setAttribute('text-anchor',branch?'start':'middle');
     if(mobile&&n.id==='skill-release'){label.setAttribute('x',String(-12/s));label.setAttribute('text-anchor','end');code.setAttribute('x',String(-12/s));code.setAttribute('text-anchor','end');}
     const core=g.querySelector('.node-core');
@@ -135,7 +144,7 @@ function applyCamera(){
 function placeTreeLabels(){
   if(!positions.size)return;
   const stage=$('stage').getBoundingClientRect();
-  const overlays=[$('score-panel'),...(detailOpen?[$('inspector')]:[])].map(el=>{const r=el.getBoundingClientRect();return{x:r.left-stage.left,y:r.top-stage.top,width:r.width,height:r.height};});
+  const overlays=[root.querySelector('.scene-topline'),$('score-panel'),...(detailOpen?[$('inspector')]:[])].map(el=>{const r=el.getBoundingClientRect();return{x:r.left-stage.left,y:r.top-stage.top,width:r.width,height:r.height};});
   layoutTreeLabels({nodes,nodeElements,positions,camera,width,height,mobile,current:nodes[current].id,detailOpen,overview,
     context:[versionTitleV2,versionNoteV2,...annotationElements.map(a=>a.el)],overlays});
 }
@@ -157,7 +166,7 @@ function renderObservationContext(){
   });
 }
 function focusIfCovered(){
-  if(!detailOpen)return;
+  if(!detailOpen||automatic)return;
   const p=positions.get(nodes[current].id);if(!p)return;
   const a=area(),x=p.x*camera.scale+camera.x,y=p.y*camera.scale+camera.y;
   if(x<a.left+32||x>a.right-55||y<a.top+28||y>a.bottom-28){
@@ -172,31 +181,39 @@ function renderGraph(){
   const ancestry=lineage(nodes[current].id);
   const referenced=new Set(detailOpen?referencesFor(nodes[current]).map(ref=>ref.id):[]);
   nodes.forEach((n,i)=>{
-    const g=nodeElements.get(n.id),dim=(mainOnly&&!main.has(n.id)&&!referenced.has(n.id)&&!(detailOpen&&i===current))||!matches(n),future=!overview&&i>current;
+    const g=nodeElements.get(n.id),dim=(mainOnly&&!main.has(n.id)&&!referenced.has(n.id)&&!(detailOpen&&i===current)),future=!overview&&i>current;
     g.classList.toggle('future',future);g.classList.toggle('dimmed',dim);g.classList.toggle('selected',detailOpen&&i===current);
+    g.classList.toggle('growing',automatic&&playing&&i===current);
     g.classList.toggle('referenced',referenced.has(n.id));
     g.setAttribute('aria-pressed',String(detailOpen&&i===current));g.setAttribute('aria-expanded',String(detailOpen&&i===current));g.setAttribute('tabindex',i===current?'0':'-1');
-    g.setAttribute('aria-label',`${n.code}，${nodeName(n)}，${categories[categoryFor(n)].label}，观测 ${n.observationVersion}，${future?'跳转查看':statusFor(n)}${!future&&n.score!==null?'，'+n.score.toFixed(2)+'%':''}${referenced.has(n.id)?'，当前节点引用的记录':''}`);
+    g.setAttribute('aria-label',`${nodeName(n)}，${categories[categoryFor(n)].label}，观测 ${n.observationVersion}，${future?'跳转查看':statusFor(n)}${!future&&n.score!==null?'，'+n.score.toFixed(2)+'%':''}${referenced.has(n.id)?'，当前节点引用的记录':''}`);
     const e=edgeElements.get(n.id);if(e){e.classList.toggle('future',future);e.classList.toggle('active-edge',detailOpen&&ancestry.has(n.id)&&!future);e.classList.toggle('dimmed',dim);e.classList.toggle('observation-edge',n.observationRole==='upgrade');e.classList.toggle('feedback-edge',observationAnnotations.some(a=>a.to===n.id));}
+    if(e){e.classList.toggle('revealing',automatic&&playing&&i===current);if(automatic&&playing&&i===current)e.style.setProperty('--edge-length',e.getTotalLength());}
   });
   evidenceEdges.forEach(({from,to,el})=>{const visible=detailOpen&&to===nodes[current].id&&(overview||byId.get(from).index<=current);el.toggleAttribute('hidden',!visible);});
   $('reference-note').hidden=!detailOpen||!referenced.size;
   renderObservationContext();
   placeTreeLabels();
-  $('empty-state').hidden=!query||nodes.some(matches);
 }
 
 function renderDetail(){
   const n=nodes[current];
   const refs=referencesFor(n),trace=n.type==='skill'?`${n.skillVersion} · ${n.assetEvent==='publish'?'可跨轮加载':'轮次边界'}`:`模型 ${n.modelVersion} · 数据 ${n.dataVersion} · ${n.observationVersion}`;
-  $('node-detail').innerHTML=`<div class="detail-kicker"><span class="detail-code">${n.code==='BASE'?'baseline':n.terminal?'final_model':n.type==='skill'?n.code:n.observationRole==='upgrade'?'atlas_v2':'iter_'+n.code}</span><span class="status ${n.kind}">${statusFor(n)}</span></div><h4>${esc(nodeName(n))}</h4><p class="detail-summary">${esc(n.summary)}</p>${refs.length?`<div class="reference-links" aria-label="引用的历史记录">${refs.map(ref=>`<button type="button" class="reference-link ${ref.kind}" data-reference="${esc(ref.id)}" aria-label="${esc(ref.label)}，查看 ${esc(byId.get(ref.id).code)} ${esc(byId.get(ref.id).title)}"><span>${esc(ref.label)}</span><code>${esc(byId.get(ref.id).code)}</code></button>`).join('')}</div>`:''}<div class="summary-meta"><span>${n.protocol}${n.score===null?'':' · '+n.score.toFixed(2)+'%'}</span><span>${n.terminal?'最终验收完成':n.assetEvent==='publish'?'技能已发布':n.type==='skill'?'技能沉淀':n.observationRole==='diagnosis'?'观测诊断':n.type==='review'?'评测 / 复核':n.type==='observation'?'观测更新':n.type==='plan'?'计划记录':'训练实验'}</span></div><div class="trace-meta">${esc(trace)}</div>`;
+  $('node-detail').innerHTML=`<div class="detail-kicker"><span class="detail-code">${nodeCode(n)}</span><span class="status ${n.kind}">${statusFor(n)}</span></div><h4>${esc(n.title)}</h4><p class="detail-summary">${esc(n.summary)}</p>${refs.length?`<div class="reference-links" aria-label="引用的历史记录">${refs.map(ref=>`<button type="button" class="reference-link ${ref.kind}" data-reference="${esc(ref.id)}" aria-label="${esc(ref.label)}，查看 ${esc(nodeName(byId.get(ref.id)))}"><span>${esc(ref.label)}</span><code>${esc(nodeCode(byId.get(ref.id)))}</code></button>`).join('')}</div>`:''}<div class="summary-meta"><span>${n.protocol}${n.score===null?'':' · '+n.score.toFixed(2)+'%'}</span><span>${n.terminal?'最终验收完成':n.assetEvent==='publish'?'技能已发布':n.type==='skill'?'技能沉淀':n.observationRole==='diagnosis'?'观测诊断':n.type==='review'?'评测 / 复核':n.type==='observation'?'观测更新':n.type==='plan'?'计划记录':'训练实验'}</span></div><div class="trace-meta">${esc(trace)}</div>`;
   $('node-detail').querySelectorAll('[data-reference]').forEach(button=>button.addEventListener('click',()=>select(byId.get(button.dataset.reference).index)));
 }
 
 function renderPlayback(){
-  const n=nodes[current];const shown=overview?nodes.length-1:current;$('progress-label').textContent=overview?'完整研究过程 · '+nodes.length+' 个节点':categoryFor(n)+' · '+n.code+' '+n.title+(n.terminal?' · AA-LCR 78.67%':'');$('progress-count').textContent=String(shown+1).padStart(2,'0')+' / '+nodes.length;
-  $('timeline').value=shown;$('timeline').style.setProperty('--fill',(shown/(nodes.length-1)*100)+'%');$('timeline').setAttribute('aria-valuetext',overview?'完整研究过程':`${current+1}/${nodes.length}，${nodeName(n)}`);
-  $('play').setAttribute('aria-label',playing?'暂停演化回放':current===nodes.length-1?'重新播放演化':'播放演化');$('play').setAttribute('aria-pressed',String(playing));
+  $('observatory').dataset.playback=automatic?'automatic':'manual';
+  $('observatory').dataset.playing=String(playing);
+  $('node-detail').setAttribute('aria-live',automatic&&playing?'off':'polite');
+  const n=nodes[current],shown=overview?nodes.length-1:current,percent=Math.round(shown/(nodes.length-1)*100);
+  const position=overview?'完整研究过程':phaseNames[n.phase]+' · '+nodeName(n);
+  $('progress-label').innerHTML=overview?'<span class="progress-phase">完整研究过程</span>':`<span class="progress-phase">${esc(phaseNames[n.phase])}<span class="phase-divider"> · </span></span><span class="progress-node"><span class="progress-code">${esc(nodeCode(n))}</span> <span class="progress-title">${esc(n.title)}</span></span>`;$('progress-label').title=(automatic?'自动演示 · ':'')+position;$('phase-picker').querySelector('summary').setAttribute('aria-label','选择实验阶段，当前'+position);
+  $('progress-count').textContent=percent+'%';$('progress-count').title=(shown+1)+' / '+nodes.length+' 个节点';
+  $('timeline').value=shown;$('timeline').style.setProperty('--fill',(shown/(nodes.length-1)*100)+'%');$('timeline').setAttribute('aria-valuetext',percent+'%，'+position);
+  const playLabel=playing?'暂停播放':overview||current===nodes.length-1?'重新播放':current===0?'开始播放':'继续播放';
+  $('play-label').textContent=playLabel;$('play').setAttribute('aria-label',playLabel+'实验演化');$('play').setAttribute('aria-pressed',String(playing));
   $('play-symbol').innerHTML=playing?'<path d="M7 5v10M13 5v10"/>':'<path d="M7 4.5 15 10 7 15.5Z" fill="currentColor" stroke="none"/>';
   $('view-all').setAttribute('aria-pressed',String(!mainOnly));$('view-path').setAttribute('aria-pressed',String(mainOnly));
   const activePhase=overview?-1:n.phase;
@@ -205,24 +222,41 @@ function renderPlayback(){
 }
 function render(){renderGraph();renderDetail();renderPlayback();}
 function stop(){playing=false;clearTimeout(timer);timer=null;}
+const autoplay=createAutoplayGate({enabled:automaticEnabled,reducedMotion:reduceMotion.matches,
+  onPlay(){
+    automatic=true;
+    if(!previewStarted){current=0;overview=false;detailOpen=true;$('inspector').hidden=false;previewStarted=true;fit();}
+    playing=true;render();schedule();
+  },
+  onPause(){stop();renderGraph();renderPlayback();}
+});
+function takeControl(){
+  const wasAutomatic=automatic,wasPlaying=playing;
+  autoplay.takeOver();automatic=false;stop();if(wasAutomatic||wasPlaying)following=false;
+  if(wasAutomatic){renderGraph();renderPlayback();applyCamera();}
+}
 function select(index,{manual=true,open=true}={}){
-  if(manual){stop();following=false;}
+  if(manual){takeControl();following=false;}
   current=Math.max(0,Math.min(nodes.length-1,Number(index)||0));
   if(manual)options.onNodeChange?.(nodes[current].id);
   const wasOpen=detailOpen;detailOpen=open;$('inspector').hidden=!detailOpen;
   render();$('node-detail').scrollTop=0;
-  if(detailOpen)camera.scale=Math.max(camera.scale,mobile?.4:.5);
+  if(detailOpen&&!automatic)camera.scale=Math.max(camera.scale,mobile?.4:.5);
   applyCamera();focusIfCovered();
-  hideTooltip();$('search-results').hidden=true;
+  hideTooltip();
 }
 function closeDetail(){detailOpen=false;$('inspector').hidden=true;renderGraph();applyCamera();renderPlayback();}
 function schedule(){
   clearTimeout(timer);if(!playing)return;
   timer=setTimeout(()=>{
-    if(current>=nodes.length-1){stop();renderPlayback();return;}
+    if(current>=nodes.length-1){
+      if(automatic){select(0,{manual:false,open:true});schedule();}
+      else{stop();renderPlayback();}
+      return;
+    }
     select(current+1,{manual:false,open:detailOpen});
-    if(current===nodes.length-1){stop();overview=true;render();}else schedule();
-  },(nodes[current].kind==='observation'?3800:2300)/speed);
+    if(current===nodes.length-1&&!automatic){stop();overview=true;render();}else schedule();
+  },playbackDelay(nodes[current],speed));
 }
 function zoom(amount){
   const p=detailOpen?positions.get(nodes[current].id):{x:(width/2-camera.x)/camera.scale,y:(height/2-camera.y)/camera.scale},old=camera.scale;
@@ -230,29 +264,27 @@ function zoom(amount){
   applyCamera();focusIfCovered();renderPlayback();
 }
 
-function showTooltip(n,event){if(pointer)return;$('tooltip').innerHTML=`<strong>${categoryFor(n)} · ${n.code} ${esc(n.title)}</strong><span>${esc(n.summary)}</span>`;$('tooltip').hidden=false;moveTooltip(event);}
+function showTooltip(n,event){if(pointer||automatic&&playing)return;$('tooltip').innerHTML=`<strong>${esc(nodeName(n))}</strong><span>${esc(n.summary)}</span>`;$('tooltip').hidden=false;moveTooltip(event);}
 function moveTooltip(event){if($('tooltip').hidden)return;const r=$('stage').getBoundingClientRect();$('tooltip').style.left=Math.max(8,Math.min(width-$('tooltip').offsetWidth-8,event.clientX-r.left+15))+'px';$('tooltip').style.top=Math.max(8,Math.min(height-$('tooltip').offsetHeight-8,event.clientY-r.top-65))+'px';}
 function hideTooltip(){$('tooltip').hidden=true;}
-function search(){
-  query=$('search').value.trim().toLowerCase();const found=nodes.filter(matches);
-  $('search-results').innerHTML=found.length?found.map(n=>`<button type="button" data-result="${n.id}"><code>${n.code}</code><span>${esc(nodeName(n))}</span></button>`).join(''):'<p>没有匹配的策略节点</p>';
-  $('search-results').hidden=!query;$('search').setAttribute('aria-expanded',String(Boolean(query)));
-  $('search-results').querySelectorAll('[data-result]').forEach(b=>b.addEventListener('click',()=>{const index=byId.get(b.dataset.result).index;$('search').value='';query='';$('search').setAttribute('aria-expanded','false');select(index);}));renderGraph();applyCamera();
-}
-
 $('timeline').addEventListener('input',event=>{overview=false;select(event.target.value,{open:true});});
 $('detail-close').addEventListener('click',closeDetail);
-$('restart').addEventListener('click',()=>{stop();current=0;overview=false;detailOpen=true;following=true;$('inspector').hidden=false;query='';$('search').value='';search();render();fit();});
-$('play').addEventListener('click',()=>{if(playing)stop();else{following=false;if(overview||current===nodes.length-1){current=0;overview=false;detailOpen=true;$('inspector').hidden=false;render();fit();}playing=true;schedule();}renderPlayback();});
-$('speed').addEventListener('click',()=>{speed=speed===1?2:speed===2?.5:1;$('speed').textContent=speed+'×';$('speed').setAttribute('aria-label','播放速度 '+speed+' 倍');if(playing)schedule();});
+$('restart').addEventListener('click',()=>{takeControl();current=0;overview=false;detailOpen=true;following=false;$('inspector').hidden=false;playing=true;render();fit();schedule();});
+$('play').addEventListener('click',()=>{const wasPlaying=playing;takeControl();if(!wasPlaying){if(overview||current===nodes.length-1){current=0;overview=false;detailOpen=true;$('inspector').hidden=false;render();fit();}playing=true;schedule();}renderPlayback();});
+$('speed').addEventListener('click',()=>{const wasPlaying=playing;takeControl();speed=speed===1?2:speed===2?.5:1;$('speed').textContent=speed+'×';$('speed').setAttribute('aria-label','播放速度 '+speed+' 倍');playing=wasPlaying;if(playing)schedule();renderPlayback();});
 $('view-all').addEventListener('click',()=>{stop();mainOnly=false;overview=true;following=false;closeDetail();render();fit();});
 $('view-path').addEventListener('click',()=>{mainOnly=true;renderGraph();applyCamera();renderPlayback();});
 $('zoom-out').addEventListener('click',()=>zoom(1/1.2));$('zoom-in').addEventListener('click',()=>zoom(1.2));$('zoom-fit').addEventListener('click',()=>{fit();focusIfCovered();});
-$('search').addEventListener('input',search);$('search').addEventListener('focus',()=>{if($('search').value)search();});
-root.querySelectorAll('[data-phase]').forEach(b=>b.addEventListener('click',()=>{overview=false;select(byId.get(b.dataset.phase).index);}));
+root.querySelectorAll('[data-phase]').forEach(b=>b.addEventListener('click',()=>{overview=false;select(byId.get(b.dataset.phase).index);$('phase-picker').open=false;}));
 function setExpanded(value){expanded=value;$('component-shell').classList.toggle('expanded',value);root.host.classList.toggle('is-expanded',value);options.onExpandedChange?.(value);$('expand').setAttribute('aria-label',value?'退出全屏观测台':'全屏观测台');configure();}
 $('expand').addEventListener('click',()=>setExpanded(!expanded));
-root.addEventListener('pointerdown',e=>{if(!e.target.closest('.search-wrap')){$('search-results').hidden=true;$('search').setAttribute('aria-expanded','false');}});
+// Stop before the page-level wheel handler reads the current node. Pointer
+// movement alone leaves the preview running; explicit input gives control away.
+window.addEventListener('wheel',event=>{if(event.composedPath().includes(root.host))takeControl();},{capture:true,passive:true});
+for(const type of ['pointerdown','keydown','click','input'])root.addEventListener(type,event=>{
+  if(!event.target.closest?.('#play,#speed'))takeControl();
+},{capture:true});
+root.addEventListener('pointerdown',e=>{if(!e.target.closest('.phase-picker'))$('phase-picker').open=false;});
 
 $('graph').addEventListener('pointerdown',e=>{
   if(e.button!==0||e.pointerType==='touch')return;
@@ -266,7 +298,7 @@ window.addEventListener('pointermove',e=>{
 window.addEventListener('pointerup',()=>{pointer=null;$('graph').classList.remove('dragging');setTimeout(()=>{dragged=false;},0);});
 $('stage').addEventListener('wheel',e=>{
   if(e.ctrlKey||e.metaKey){e.preventDefault();zoom(e.deltaY<0?1.08:1/1.08);return;}
-  if(!following||reduceMotion.matches||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.composedPath().some(el=>el?.matches?.('.inspector,.search-results,input,textarea,select')))return;
+  if(!following&&!expanded||reduceMotion.matches||Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.composedPath().some(el=>el?.matches?.('.inspector,.search-results,input,textarea,select')))return;
   const sign=Math.sign(e.deltaY);if((current===0&&sign<0)||(current===nodes.length-1&&sign>0))return;
   e.preventDefault();wheelDelta+=e.deltaY*(e.deltaMode===1?20:1);
   if(Math.abs(wheelDelta)>=75){const step=wheelDelta>0?1:-1;wheelDelta=0;stop();select(current+step,{manual:false,open:detailOpen});}
@@ -284,26 +316,29 @@ $('graph').addEventListener('keydown',e=>{
 });
 root.addEventListener('keydown',e=>{
   if(e.key!=='Escape')return;
-  if(!$('search-results').hidden){$('search-results').hidden=true;$('search').setAttribute('aria-expanded','false');}
+  if($('phase-picker').open){$('phase-picker').open=false;$('phase-picker').querySelector('summary').focus({preventScroll:true});}
   else if(detailOpen)closeDetail();else if(expanded)setExpanded(false);
 });
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stop();renderPlayback();}});
+document.addEventListener('visibilitychange',()=>{autoplay.setForeground(!document.hidden);if(document.hidden&&playing){stop();renderPlayback();}});
+reduceMotion.addEventListener('change',()=>autoplay.setReducedMotion(reduceMotion.matches));
 new ResizeObserver(configure).observe($('stage'));
-$('inspector').hidden=true;build();render();fit();
+$('inspector').hidden=!detailOpen;build();render();fit();
 const initial=byId.get(options.initialNode);
-if(initial)select(initial.index,{manual:false,open:true});
+if(initial){overview=false;select(initial.index,{manual:false,open:true});}
+autoplay.setForeground(!document.hidden);
 return {
   scrollState(){return {index:current,length:nodes.length,overview,detailOpen,following,expanded};},
   followScroll(index){
-    stop();overview=false;following=true;
+    takeControl();overview=false;following=true;
     const p=positions.get(nodes[Math.max(0,Math.min(nodes.length-1,index))].id),scale=Math.max(fitted(),.7);
     const a=area();
     camera={scale,x:(a.left+a.right)/2-p.x*scale,y:(a.top+a.bottom)/2-p.y*scale};
     select(index,{manual:false,open:true});
   },
-  selectNode(id){const node=byId.get(id);if(!node)return false;select(node.index,{manual:false,open:true});return true;},
+  selectNode(id){const node=byId.get(id);if(!node)return false;takeControl();overview=false;select(node.index,{manual:false,open:true});return true;},
+  setVisible(visible){root.host.dataset.previewVisible=String(visible);autoplay.setVisible(visible);if(!visible&&playing){stop();renderPlayback();}},
   pause(){stop();renderPlayback();},
-  dismiss(){hideTooltip();$('search-results').hidden=true;$('search').setAttribute('aria-expanded','false');}
+  dismiss(){hideTooltip();$('phase-picker').open=false;}
 };
 
 }

@@ -47,7 +47,7 @@ export function createScoreChart(root,nodes,onSelect){
     const half=(x(1)-x(0))*.46;
     element('rect',{class:'score-point-hit',x:-half,y:-8,width:half*2,height:16},group);
     element('circle',{class:'score-point-dot',r:point.terminal?4:2.5},group);
-    element('title',{},group,`${point.code} · ${point.title} · ${point.score.toFixed(2)}%`);
+    element('title',{},group,`${point.code} ${point.title} · ${point.score.toFixed(2)}%`);
     group.addEventListener('click',()=>onSelect(point.index));
     group.addEventListener('keydown',event=>{
       let target=i;

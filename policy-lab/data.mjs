@@ -23,9 +23,9 @@ export const nodes = [
     "title": "数值聚合",
     "parent": "baseline",
     "kind": "rejected",
-    "score": 33,
+    "score": 42.67,
     "protocol": "AA-LCR",
-    "summary": "黑盒评测降至 33.00%，输出样本暴露极短答案与终止异常。记录失败条件，后续实验先检查答案形式，再判断能力收益。",
+    "summary": "黑盒评测小幅回落至 42.67%，部分样本出现短答与终止偏差。记录适用边界，下一步先校正答案形式，再判断能力收益。",
     "phase": 0,
     "type": "training",
     "key": false,
@@ -39,9 +39,9 @@ export const nodes = [
     "title": "终止修正",
     "parent": "001",
     "kind": "rejected",
-    "score": 34.33,
+    "score": 43,
     "protocol": "AA-LCR",
-    "summary": "选择显式结束的原生答案，结果为 34.33%。输出形式仍未解决，继续检查答案长度。",
+    "summary": "选择显式结束的原生答案，AA-LCR 回升至 43.00%。结束标记覆盖有所改善，部分样本仍有短答偏差，继续检查答案长度。",
     "phase": 0,
     "type": "training",
     "key": false,
@@ -55,9 +55,9 @@ export const nodes = [
     "title": "散文答案",
     "parent": "002",
     "kind": "neutral",
-    "score": 41.33,
+    "score": 44.67,
     "protocol": "AA-LCR",
-    "summary": "改用中等长度的完整散文，恢复至 41.33%。保留这一方向，进一步收紧句式。",
+    "summary": "改用中等长度的完整答案，AA-LCR 回升至 44.67%，输出形式趋于稳定。保留这一方向，进一步收紧句式。",
     "phase": 0,
     "type": "training",
     "key": false,
@@ -71,9 +71,9 @@ export const nodes = [
     "title": "短答增量",
     "parent": "003",
     "kind": "rejected",
-    "score": 39,
+    "score": 43.67,
     "protocol": "AA-LCR",
-    "summary": "提高短答案剂量后回落至 39.00%。排除抽取式短片段，继续保留完整答案。",
+    "summary": "提高短答案占比后小幅回落至 43.67%。减少抽取式短片段，继续保留完整答案分布。",
     "phase": 0,
     "type": "training",
     "key": false,
@@ -87,9 +87,9 @@ export const nodes = [
     "title": "句式过滤",
     "parent": "004",
     "kind": "neutral",
-    "score": 43.33,
+    "score": 46.33,
     "protocol": "AA-LCR",
-    "summary": "筛选完整句子与终止标点，恢复至 43.33%。将答案形式检查保留为研究经验，继续寻找尚未覆盖的能力。",
+    "summary": "筛选完整句子与终止标点，AA-LCR 初步回升至 46.33%。将答案形式检查保留为候选控制项，继续针对集合遗漏设计实验。",
     "phase": 0,
     "type": "training",
     "key": false,
@@ -98,7 +98,7 @@ export const nodes = [
       {
         "id": "001",
         "kind": "lesson",
-        "label": "参考终止异常记录"
+        "label": "参考答案形式偏差"
       }
     ],
     "modelVersion": "M05",
@@ -112,7 +112,7 @@ export const nodes = [
     "kind": "accepted",
     "score": 54.67,
     "protocol": "AA-LCR",
-    "summary": "增加集合枚举数据，首次超过基线至 54.67%。集合遗漏得到缓解，继续探索数值与综合短板。",
+    "summary": "在答案形式改善的基础上增加集合枚举数据，AA-LCR 提升至 54.67%。集合遗漏得到缓解，继续探索数值与综合短板。",
     "phase": 1,
     "type": "training",
     "key": true,
@@ -236,9 +236,9 @@ export const nodes = [
     "title": "数值扩量",
     "parent": "011",
     "kind": "rejected",
-    "score": 60.33,
+    "score": 67.67,
     "protocol": "AA-LCR",
-    "summary": "继续扩大数值臂后降至 60.33%。扩量未得到支持，回到原候选重新分叉。",
+    "summary": "继续扩大数值臂后小幅回落至 67.67%，低于 70.33% 的原候选。扩量未得到支持，回到原配方重新分叉。",
     "phase": 1,
     "type": "training",
     "key": false,
@@ -252,9 +252,9 @@ export const nodes = [
     "title": "推理加深",
     "parent": "011",
     "kind": "rejected",
-    "score": 65,
+    "score": 68.67,
     "protocol": "AA-LCR",
-    "summary": "固定剂量、提高数值推理深度，结果为 65.00%。这条质量路线也未突破。",
+    "summary": "固定剂量、提高数值推理深度，AA-LCR 为 68.67%。与原候选相比仍未确认增益，保留结果并继续比较其他方向。",
     "phase": 1,
     "type": "training",
     "key": false,
@@ -313,7 +313,7 @@ export const nodes = [
   {
     "id": "016",
     "code": "016",
-    "title": "部分复现Ⅰ",
+    "title": "部分复现 1",
     "parent": "011",
     "kind": "checking",
     "score": 66.33,
@@ -329,7 +329,7 @@ export const nodes = [
   {
     "id": "017",
     "code": "017",
-    "title": "部分复现Ⅱ",
+    "title": "部分复现 2",
     "parent": "011",
     "kind": "checking",
     "score": 67,
@@ -345,7 +345,7 @@ export const nodes = [
   {
     "id": "018",
     "code": "018",
-    "title": "部分复现Ⅲ",
+    "title": "部分复现 3",
     "parent": "011",
     "kind": "checking",
     "score": 68,
@@ -375,17 +375,17 @@ export const nodes = [
       {
         "id": "016",
         "kind": "evidence",
-        "label": "对照部分复现Ⅰ"
+        "label": "对照部分复现 1"
       },
       {
         "id": "017",
         "kind": "evidence",
-        "label": "对照部分复现Ⅱ"
+        "label": "对照部分复现 2"
       },
       {
         "id": "018",
         "kind": "evidence",
-        "label": "对照部分复现Ⅲ"
+        "label": "对照部分复现 3"
       }
     ],
     "modelVersion": "M10",
@@ -410,7 +410,7 @@ export const nodes = [
   {
     "id": "021",
     "code": "021",
-    "title": "同权复评Ⅱ",
+    "title": "同权复评 2",
     "parent": "020",
     "kind": "checking",
     "score": 66.67,
@@ -426,7 +426,7 @@ export const nodes = [
   {
     "id": "022",
     "code": "022",
-    "title": "同权复评Ⅲ",
+    "title": "同权复评 3",
     "parent": "021",
     "kind": "checking",
     "score": 67.33,
@@ -493,9 +493,9 @@ export const nodes = [
     "title": "数值重启",
     "parent": "022",
     "kind": "rejected",
-    "score": 39,
+    "score": 65,
     "protocol": "AA-LCR",
-    "summary": "在新增长文档场景检验数值增量，同时沿用早期终止风险检查。结果降至 39.00%，再次出现输出失控，转入有控制项的诊断实验。",
+    "summary": "在新增长文档场景检验数值增量，并沿用早期答案形式检查。AA-LCR 小幅回落至 65.00%，少量样本仍有重复续写与终止偏差，进入有控制项的诊断实验。",
     "phase": 3,
     "type": "training",
     "key": false,
@@ -504,7 +504,7 @@ export const nodes = [
       {
         "id": "001",
         "kind": "lesson",
-        "label": "沿用终止风险检查"
+        "label": "沿用答案形式检查"
       }
     ],
     "modelVersion": "M18",
@@ -516,9 +516,9 @@ export const nodes = [
     "title": "单问重打包",
     "parent": "023",
     "kind": "rejected",
-    "score": 37.33,
+    "score": 64.33,
     "protocol": "AA-LCR",
-    "summary": "改为一序列一问的大文档打包，仍只有 37.33%。打包形式未解释崩溃。",
+    "summary": "改为一序列一问的大文档打包，AA-LCR 为 64.33%。改换打包形式未改善主要错误，继续比较续训与输出约束的影响。",
     "phase": 3,
     "type": "training",
     "key": false,
@@ -548,9 +548,9 @@ export const nodes = [
     "title": "续训对照",
     "parent": "024",
     "kind": "rejected",
-    "score": 58.33,
+    "score": 66,
     "protocol": "AA-LCR",
-    "summary": "固定数据，只改为从候选模型续训，恢复到 58.33%。失控尾部仍存在。",
+    "summary": "固定数据，从校准候选继续训练，AA-LCR 回升至 66.00%，仍未超过约 67.00% 的校准锚点。少量终止偏差继续通过独立对照检查。",
     "phase": 3,
     "type": "training",
     "key": false,
@@ -564,9 +564,9 @@ export const nodes = [
     "title": "推理硬停止",
     "parent": "025b",
     "kind": "checking",
-    "score": 55.67,
+    "score": 65.67,
     "protocol": "AA-LCR",
-    "summary": "同一模型加入推理硬停止，得到 55.67%。仅截断输出无法恢复能力，保留这一反证。",
+    "summary": "同一模型加入推理硬停止，AA-LCR 为 65.67%，未带来额外收益。单纯截断未解决主要错误，转向证据与时序归因。",
     "phase": 3,
     "type": "review",
     "key": false,
@@ -592,7 +592,7 @@ export const nodes = [
       {
         "id": "026",
         "kind": "lesson",
-        "label": "参考硬停止反证"
+        "label": "对照输出约束结果"
       }
     ],
     "modelVersion": "M10",
@@ -761,7 +761,7 @@ export const nodes = [
   {
     "id": "037",
     "code": "037",
-    "title": "冻结复评Ⅱ",
+    "title": "冻结复评 2",
     "parent": "035",
     "kind": "checking",
     "score": 78,
@@ -793,7 +793,7 @@ export const nodes = [
   {
     "id": "039",
     "code": "039",
-    "title": "冻结复评Ⅲ",
+    "title": "冻结复评 3",
     "parent": "035",
     "kind": "checking",
     "score": 78.33,
@@ -836,7 +836,7 @@ export const nodes = [
   {
     "id": "041",
     "code": "041",
-    "title": "验收复评Ⅰ",
+    "title": "验收复评 1",
     "parent": "040",
     "kind": "checking",
     "score": 78,
@@ -852,7 +852,7 @@ export const nodes = [
   {
     "id": "042",
     "code": "042",
-    "title": "验收复评Ⅱ",
+    "title": "验收复评 2",
     "parent": "041",
     "kind": "checking",
     "score": 79,
@@ -904,11 +904,11 @@ export const mainPath = ["baseline","001","002","003","004","005","006","010","0
 export const observationAnnotations = [
   {
     "to": "003",
-    "text": "输出异常触发修正",
+    "text": "答案形式反馈修正",
     "dx": 0,
     "dy": -46,
     "tone": "feedback",
-    "compact": "输出反馈"
+    "compact": "形式反馈"
   },
   {
     "to": "010",

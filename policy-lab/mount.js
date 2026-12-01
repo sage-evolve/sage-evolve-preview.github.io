@@ -1,13 +1,13 @@
-import {mountStrategyLab} from './app.js?v=node-categories-20261201';
-import {attachStrategyScroll} from './page-scroll.mjs?v=module-wheel-20261201';
+import {mountStrategyLab} from './app.js?v=readable-node-caption-20261201';
+import {attachStrategyScroll} from './page-scroll.mjs?v=demo-playbar-20261201';
 const host=document.getElementById('policy-observatory');
 if(host){
   const landingOnPolicy=location.hash==='#policy-exploration';
   let landingInterrupted=false;
   if(landingOnPolicy)for(const event of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(event,()=>{landingInterrupted=true;},{once:true,capture:true,passive:true});
   const shadow=host.attachShadow({mode:'open'});
-  const templateUrl=new URL('./template.html?v=node-categories-20261201',import.meta.url);
-  const cssUrl=new URL('./styles.css?v=node-categories-20261201',import.meta.url);
+  const templateUrl=new URL('./template.html?v=readable-node-caption-20261201',import.meta.url);
+  const cssUrl=new URL('./styles.css?v=readable-node-caption-20261201',import.meta.url);
   const template=await fetch(templateUrl).then(response=>{if(!response.ok)throw new Error('Strategy template unavailable');return response.text();});
   const stylesheet=document.createElement('link');stylesheet.rel='stylesheet';stylesheet.href=cssUrl.href;
   const cssReady=new Promise((resolve,reject)=>{stylesheet.onload=resolve;stylesheet.onerror=reject;});
@@ -42,5 +42,17 @@ if(host){
   });
   window.addEventListener('popstate',()=>{const id=selectedId();if(id)controller.selectNode(id);});
   document.addEventListener('pointerdown',event=>{if(!event.composedPath().includes(host))controller.dismiss();});
-  new IntersectionObserver(entries=>{if(!entries[0].isIntersecting)controller.pause();},{threshold:0}).observe(host);
+  const stage=shadow.getElementById('stage');
+  let visibilityFrame=0;
+  const updatePreviewVisibility=()=>{
+    visibilityFrame=0;
+    const rect=stage.getBoundingClientRect();
+    const visibleHeight=Math.max(0,Math.min(innerHeight,rect.bottom)-Math.max(0,rect.top));
+    controller.setVisible(rect.height>0&&visibleHeight>=rect.height*.5&&rect.right>0&&rect.left<innerWidth);
+  };
+  const schedulePreviewVisibility=()=>{if(!visibilityFrame)visibilityFrame=requestAnimationFrame(updatePreviewVisibility);};
+  new IntersectionObserver(schedulePreviewVisibility,{threshold:[0,.5]}).observe(stage);
+  window.addEventListener('scroll',schedulePreviewVisibility,{passive:true});
+  window.addEventListener('resize',schedulePreviewVisibility);
+  schedulePreviewVisibility();
 }

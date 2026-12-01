@@ -15,6 +15,7 @@ const steps = [
 
 const engine = document.querySelector('#engine');
 const nodeGroup = document.querySelector('#diagram-nodes');
+const compactMap = document.querySelector('#compact-loop-map');
 const SVG_NS = 'http://www.w3.org/2000/svg';
 const angles = [36,108,180,252,324,216,288,360,432,504];
 const stepPoints = angles.map((angle,index)=>({
@@ -34,25 +35,15 @@ let modelRounds = 0;
 const duration = 500;
 const bridgeDuration = 325;
 
-// Keep the same two-loop diagram at every width, with local scrolling when needed.
-const diagramFrame=document.querySelector('.diagram-frame');
-const diagram=document.querySelector('#loop-diagram');
-const scrollHint=document.querySelector('#diagram-scroll-hint');
-function updateDiagramScroll(){
-  const scrollable=diagramFrame.scrollWidth>diagramFrame.clientWidth+1;
-  scrollHint.hidden=!scrollable;
-  if(scrollable){
-    diagramFrame.setAttribute('tabindex','0');
-    diagramFrame.setAttribute('aria-describedby',scrollHint.id);
-  }else{
-    diagramFrame.removeAttribute('tabindex');
-    diagramFrame.removeAttribute('aria-describedby');
-  }
+for (let i=0;i<2;i++) {
+  const loop=document.createElement('div');
+  loop.className=`compact-loop ${i===0?'compact-model':'compact-observation'}`;
+  const header=document.createElement('div');header.className='compact-loop-header';
+  const icon=document.createElement('span');icon.className='compact-orbit';icon.setAttribute('aria-hidden','true');icon.textContent='◎';
+  const title=document.createElement('strong');title.textContent=i===0?'模型优化循环':'动态观测循环';
+  header.append(icon,title);loop.append(header);compactMap.append(loop);
 }
-const diagramResizeObserver=new ResizeObserver(updateDiagramScroll);
-diagramResizeObserver.observe(diagramFrame);
-diagramResizeObserver.observe(diagram);
-updateDiagramScroll();
+const compactLoops=[...compactMap.children];
 
 function svgElement(tag, attrs, content) {
   const el = document.createElementNS(SVG_NS,tag);
@@ -69,6 +60,12 @@ steps.forEach((step,index)=>{
   group.addEventListener('click',select);
   group.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();select();}});
   nodeGroup.append(group);
+  const compactButton=document.createElement('button');
+  compactButton.className='compact-node';compactButton.type='button';
+  compactButton.textContent=step.label;
+  compactButton.setAttribute('aria-label',`${index<5?'模型优化':'动态观测'}：${step.label}`);
+  compactButton.addEventListener('click',select);
+  compactLoops[index<5?0:1].append(compactButton);
 });
 
 // Cross-loop paths are attached to semantic endpoints, independent of layout.
@@ -91,6 +88,7 @@ angles.forEach((angle,index)=>{
 });
 
 const nodes=[...document.querySelectorAll('.diagram-node')];
+const compactButtons=[...document.querySelectorAll('.compact-node')];
 nodeGroup.before(document.querySelector('#signal-halo'),document.querySelector('#signal-particle'));
 function setStep(index){
   current=(index+steps.length)%steps.length;elapsed=0;
@@ -98,6 +96,8 @@ function setStep(index){
   engine.classList.remove('plateau-phase','feedback-phase');
   engine.classList.toggle('observation-mode',current>=5);
   nodes.forEach((node,i)=>{node.classList.toggle('active',i===current);node.setAttribute('aria-pressed',String(i===current));});
+  compactButtons.forEach((button,i)=>{button.classList.toggle('active',i===current);button.setAttribute('aria-pressed',String(i===current));});
+  compactLoops.forEach((loop,i)=>loop.classList.toggle('is-active',i===(current<5?0:1)));
   updateParticle(0);
 }
 
@@ -107,6 +107,8 @@ function setBridge(phase){
   engine.classList.toggle('feedback-phase',phase==='feedback');
   engine.classList.toggle('observation-mode',phase==='plateau');
   nodes.forEach(node=>{node.classList.remove('active');node.setAttribute('aria-pressed','false');});
+  compactButtons.forEach(button=>{button.classList.remove('active');button.setAttribute('aria-pressed','false');});
+  compactLoops.forEach(loop=>loop.classList.remove('is-active'));
   updateParticle(0);
 }
 
