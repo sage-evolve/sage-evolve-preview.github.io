@@ -1,0 +1,4 @@
+.policy-story{background:var(--page)}.policy-story-heading{margin-bottom:26px}.policy-story-intro{margin-top:18px}.strategy-lab-host{display:block;width:100%;min-width:0;scroll-margin-top:calc(var(--header-height) + 20px)}.policy-integration-note{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.8}body.strategy-lab-expanded{overflow:hidden}body.strategy-lab-expanded .page-content{z-index:1000}body.strategy-lab-expanded .page-toc{z-index:0}
+@media(max-width:640px){.policy-story-heading{margin-bottom:22px}.policy-integration-note{font-size:11px}}
+body.strategy-lab-expanded #policy-observatory{position:fixed;inset:12px;width:auto;height:auto;z-index:1000}
+@media(max-width:640px){body.strategy-lab-expanded #policy-observatory{inset:5px}}

@@ -1,0 +1,12 @@
+{
+  "saved_on": "2026-12-01",
+  "source_url": "https://sage-evolve-research-preview.bszh.chatgpt.site/?policy-node=009#policy-exploration",
+  "source_version": 141,
+  "source_commit": "7742749bc8123bc005436fba85366c539d6cb121",
+  "component_files": {
+    "policy-observatory.js": "7d7d29b4f61c2f0cbaed94735dd3c918e8d1e21000073dd8678d0c97f054b534",
+    "policy-observatory.css": "6a76aec90283bb2f32adc0e5afdea0ce15b34000075d088b6dafb496ae66e6ec",
+    "policy-data.mjs": "f234f32ceffaffe7c818369dfcfcc9422bd0ace777b028b220eda3693578108d",
+    "original-section.html": "1a803e2344f7f6ec4246c00b8d74f04fa52ccd31e725b396c62506aaa9b1ee26"
+  }
+}

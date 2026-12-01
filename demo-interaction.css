@@ -1,0 +1,229 @@
+/* A single timeline is visible; browsing is explicit and uses a modal reader. */
+.demo-interactive { position:relative; }
+.demo-interactive .reading-board, #math-demo .demo-interactive .learning-scroll { overflow:hidden; scrollbar-gutter:auto; scrollbar-width:none; }
+.demo-interactive .reading-scroll-meter, .demo-interactive .player-meter { display:none; }
+.demo-interactive .reading-feedback-body { overflow:hidden; }
+.demo-interactive .reading-feedback-detail h5 { line-height:1.5; }
+.demo-interactive .reading-feedback-detail > p { line-height:1.65; }
+.demo-interactive .reading-feedback-steps { margin-bottom:12px; gap:9px 7px; }
+.demo-interactive .reading-feedback-current { margin-bottom:12px; }
+.demo-interactive .reading-training-sample > div { padding-block:4px; }
+.demo-interactive .reading-training-sample > div > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.demo-interactive .reading-training-sample p { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.demo-interactive .reading-quality-checks { gap:9px; margin:12px 0; }
+.demo-interactive .reading-feedback-trigger { margin-top:10px; }
+.demo-interactive .reading-gain-label { display:none; }
+.demo-interactive .reading-feedback-comparison { margin-top:12px; gap:8px; }
+.demo-interactive .reading-feedback-comparison > div { padding-block:3px; }
+.demo-interactive .reading-agent-orbit { width:72px; height:72px; margin:15px auto; }
+.demo-interactive .reading-capability-list { margin-top:16px; }
+.demo-interactive .reading-capability-list > div { padding:10px 0; }
+.demo-reader-button, #math-demo .demo-reader-button { display:inline-flex; align-items:center; justify-content:center; padding:5px 8px; min-height:30px; border:1px solid #cbdcf0; border-radius:4px; background:#f6f9fe; color:#406a9e; font:500 .8125rem/1.5 var(--sans); cursor:pointer; }
+.demo-feedback-more { margin-top:10px; }
+.demo-interactive .reading-toolbar, #math-demo .demo-interactive .player-toolbar { flex-wrap:wrap; column-gap:6px; row-gap:0; padding-bottom:3px; }
+.demo-interactive .reading-tabs, #math-demo .demo-interactive .player-tabs { flex:1; }
+.demo-interactive .reading-tabs button, #math-demo .demo-interactive .player-tabs > button { min-height:39px; padding-block:7px; }
+.demo-interactive .reading-controls, #math-demo .demo-interactive .player-controls { flex-shrink:0; }
+.demo-interactive [data-reading-play], #math-demo .demo-interactive [data-play] { white-space:nowrap; }
+.demo-transport { flex:0 0 100%; min-width:0; display:flex; gap:9px; align-items:center; height:24px; color:#7186a1; }
+.demo-position { flex:0 0 126px; font:400 .75rem/1.4 var(--sans); white-space:nowrap; }
+.demo-percent { width:29px; text-align:right; font:400 .6875rem/1.4 var(--sans); font-variant-numeric:tabular-nums; }
+.demo-transport input { appearance:none; flex:1; min-width:30px; height:24px; background:transparent; cursor:pointer; margin:0; padding:0; touch-action:pan-y; }
+.demo-transport input::-webkit-slider-runnable-track { height:4px; border-radius:4px; background:linear-gradient(to right,#6389bb var(--demo-progress,0%),#e3eaf4 var(--demo-progress,0%)); }
+.demo-transport input::-webkit-slider-thumb { appearance:none; width:12px; height:12px; border-radius:50%; background:#527eb6; border:2px solid #fff; box-shadow:0 0 0 1px #7e9ec6; margin-top:-4px; }
+.demo-transport input::-moz-range-track { height:4px; border-radius:4px; background:#e3eaf4; }
+.demo-transport input::-moz-range-progress { height:4px; background:#6389bb; }
+.demo-transport input::-moz-range-thumb { width:9px; height:9px; border:2px solid #fff; border-radius:50%; background:#527eb6; }
+.demo-transport input:focus-visible { outline:2px solid #7f9fc9; outline-offset:1px; border-radius:4px; }
+.demo-scroll-guide { position:absolute; z-index:6; left:20px; bottom:14px; padding:7px 10px; border:1px solid #d2e0f0; border-radius:5px; background:#fffffff2; color:#4d739f; box-shadow:0 2px 8px #355c8f0a; font:.8125rem/1.5 var(--sans); pointer-events:none; }
+.demo-interactive[data-interacted=true] .demo-scroll-guide { display:none; }
+.reading-evolution-layout.demo-interactive #reading-panel { grid-template-rows:94px minmax(0,1fr); }
+.reading-evolution-layout.demo-interactive .reading-stage-heading { padding-top:8px; padding-bottom:8px; }
+.demo-interactive .reading-evidence { overflow:hidden; scrollbar-gutter:auto; position:relative; }
+.demo-interactive .reading-evidence-kicker { display:flex; gap:4px; margin-bottom:6px; flex-wrap:nowrap; align-items:center; }
+.demo-interactive .reading-evidence h5 { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.demo-interactive .reading-evidence blockquote { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; margin-top:8px; font-size:.875rem; line-height:1.65; }
+.demo-interactive .reading-evidence-verdict { margin-top:8px; padding:8px; }
+.demo-interactive .reading-evidence-verdict p { line-height:1.6; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+.demo-interactive .reading-evidence-verdict strong { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:.8125rem; line-height:1.5; }
+.demo-interactive .reading-evidence-kicker > span { min-width:0; font-size:.75rem; white-space:nowrap; }
+.demo-interactive .reading-evidence-kicker button { margin-left:auto; padding:3px 5px; min-height:27px; font-size:.75rem; }
+.demo-interactive .reading-evidence-kicker svg { flex-shrink:0; }
+.demo-interactive .reading-evidence-subtitle { display:none; }
+.demo-interactive .reading-evidence-helper { display:none; }
+.demo-interactive .reading-background-preview p { display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+.demo-interactive .reading-context-themes { display:none; }
+.reading-case .reading-case-footer { display:none; }
+#math-demo .demo-interactive #math-player-panel { grid-template-rows:78px minmax(0,1fr); }
+#math-demo .demo-interactive .textbook-tree { overflow:hidden; padding:8px; pointer-events:auto; }
+#math-demo .demo-interactive .pane-heading { flex-wrap:wrap; }
+#math-demo .demo-toc-footer { padding:7px; border-top:1px solid #e1e9f3; }
+#math-demo .demo-toc-footer button { width:100%; padding-inline:3px; }
+#math-demo .demo-toc-book { display:block; font-size:.8125rem; color:#4c6d96; padding:7px 1px; }
+#math-demo .demo-toc-chapter { display:block; color:#7e91a9; font-size:.75rem; line-height:1.5; padding:2px 0 5px; }
+#math-demo .demo-toc-list { list-style:none; padding:0; margin:0; }
+#math-demo .demo-toc-list .toc-leaf { padding:7px 4px; min-height:34px; font-size:.8125rem; }
+#math-demo .demo-toc-list .toc-leaf > span:first-child { display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+#math-demo .demo-toc-list .is-near-miss { color:var(--failure-ink); background:var(--failure-soft); border-color:var(--failure-border); }
+body.demo-reader-open { overflow:hidden; }
+.demo-reader { width:min(820px,calc(100vw - 32px)); max-width:none; height:min(720px,calc(100dvh - 64px)); max-height:none; margin:auto; padding:0; border:1px solid #cbdced; border-radius:12px; color:#4d698a; background:#fff; box-shadow:0 20px 80px #253f6540; }
+.demo-reader[open] { display:flex; flex-direction:column; }
+.demo-reader::backdrop { background:#20375466; backdrop-filter:blur(3px); }
+.demo-reader-header { display:flex; flex-shrink:0; justify-content:space-between; align-items:center; gap:16px; padding:16px 22px; border-bottom:1px solid #dce6f2; background:#f8faff; }
+.demo-reader-header span { font:.75rem/1.5 var(--sans); color:#7b8fa8; }
+.demo-reader-header h3 { font:550 1rem/1.6 var(--sans); color:#355b88; margin:2px 0 0; }
+.demo-reader-header button { flex-shrink:0; padding:7px 12px; border:1px solid #c9dbef; border-radius:5px; color:#4c719e; background:#fff; font:.875rem/1.5 var(--sans); cursor:pointer; }
+.demo-reader-scroll { min-height:0; flex:1; overflow:auto; overscroll-behavior:contain; padding:24px 28px; scrollbar-width:thin; scrollbar-color:#b9cce3 transparent; }
+.demo-reader-scroll:focus-visible { outline:2px solid #7d9fc9; outline-offset:-3px; }
+#math-demo .demo-reader .source-reader, #math-demo .demo-reader .textbook-tree { overflow:visible; padding:0; height:auto; }
+#math-demo .demo-reader .source-reader { font-size:1rem; }
+.demo-reader .reading-training-sample { margin-top:18px; }
+.demo-reader .reading-training-sample > div { grid-template-columns:90px minmax(0,1fr); font-size:1rem; }
+.demo-reader .reading-training-sample p, .demo-reader .reading-feedback-detail > p { font-size:1rem; line-height:1.85; }
+.demo-reader .reading-training-sample h6, .demo-reader .reading-data-axes span { font-size:.875rem; }
+.demo-reader .reading-feedback-detail { border-top:0; padding-top:0; }
+@media(max-width:760px) {
+  .demo-position { flex-basis:116px; font-size:.6875rem; }
+  .demo-transport { gap:6px; }
+  .demo-interactive .reading-tabs button, #math-demo .demo-interactive .player-tabs > button { font-size:.8125rem; padding-inline:2px; }
+  .demo-interactive .reading-controls button, #math-demo .demo-interactive .player-controls button { font-size:.75rem; padding-inline:4px; }
+  .demo-interactive .reading-controls button:first-child, #math-demo .demo-interactive .player-controls [data-play] { min-width:0; gap:3px; }
+  .demo-scroll-guide { left:15px; right:15px; bottom:auto; top:140px; font-size:.75rem; text-align:center; }
+  .reading-evolution-layout.demo-interactive #reading-panel { grid-template-rows:76px minmax(0,1fr); }
+  .reading-evolution-layout.demo-interactive .reading-workspace { grid-template-rows:minmax(0,1fr) 108px; }
+  .demo-interactive .reading-evidence { padding:8px 10px; }
+  .demo-interactive .reading-evidence-kicker { align-items:center; margin:0; }
+  .demo-interactive .reading-evidence-kicker button { margin-left:auto; min-height:25px; padding-block:2px; }
+  .demo-interactive .reading-evidence h5, .demo-interactive .reading-evidence-subtitle, .demo-interactive .reading-context-tag { display:none; }
+  .demo-interactive .reading-evidence blockquote { -webkit-line-clamp:2; margin-top:5px; padding-left:8px; font-size:.75rem; line-height:1.5; }
+  .demo-interactive .reading-evidence-verdict { padding:0; margin-top:4px; background:transparent; border:0; }
+  .demo-interactive .reading-evidence-verdict strong { display:none; }
+  .demo-interactive .reading-evidence-verdict p { margin:0; font-size:.75rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .demo-interactive .reading-task-list { display:none; }
+  .demo-interactive .reading-background-preview h6 { display:none; }
+  .demo-interactive .reading-background-preview p { -webkit-line-clamp:2; font-size:.75rem; line-height:1.5; }
+  #math-demo .demo-interactive .textbook-workspace { grid-template-rows:102px minmax(0,1fr); }
+  #math-demo .demo-interactive .textbook-pane { display:grid; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:29px minmax(0,1fr); }
+  #math-demo .demo-interactive .pane-heading { grid-column:1; min-height:29px; }
+  #math-demo .demo-interactive .textbook-tree { grid-column:1/-1; grid-row:2; padding:4px 8px; }
+  #math-demo .demo-interactive .demo-toc-footer { grid-column:2; grid-row:1; border:0; padding:2px 7px; }
+  #math-demo .demo-interactive .demo-toc-footer button { min-height:24px; padding-block:1px; font-size:.75rem; }
+  #math-demo .demo-interactive .demo-toc-book { display:none; }
+  #math-demo .demo-interactive .demo-toc-chapter { font-size:.6875rem; padding:0 0 2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #math-demo .demo-interactive .demo-toc-list { display:flex; gap:4px; }
+  #math-demo .demo-interactive .demo-toc-list li { flex:1; min-width:0; }
+  #math-demo .demo-interactive .demo-toc-list .toc-leaf { min-height:29px; padding:4px; font-size:.6875rem; }
+  #math-demo .demo-interactive .demo-toc-list .toc-citation { display:none; }
+  .demo-reader { width:calc(100vw - 20px); height:calc(100dvh - 32px); }
+  .demo-reader-header { padding:12px 16px; }
+  .demo-reader-scroll { padding:18px; }
+}
+/* Full reading materials use one content scroller and a native document picker. */
+.reading-material-dialog .reading-material-dialog-body { grid-template-columns:minmax(0,1fr); }
+.reading-material-dialog .reading-material-nav[hidden] { display:none; }
+.demo-material-picker { flex:1; min-width:0; max-width:380px; margin-inline:12px; padding:6px 10px; border:1px solid #cbdcf0; border-radius:5px; color:#4d719c; background:#fff; font:.875rem/1.5 var(--sans); }
+@media(max-width:760px) { .demo-material-picker { font-size:.75rem; margin-inline:5px; } .reading-material-dialog-header { gap:4px; } .reading-material-dialog-header > span { display:none; } }
+
+.demo-reader[data-failure=true] .reading-feedback-detail h5, .demo-reader[data-failure=true] .reading-feedback-detail > p { color:var(--failure-ink); }
+
+.demo-guide-touch { display:none; }
+@media(max-width:760px) {
+ .demo-guide-wheel { display:none; }
+ .demo-guide-touch { display:inline; }
+ #math-demo .demo-interactive .math-candidate-section { padding:8px; }
+}
+.demo-reader { overflow:hidden; }
+.demo-interactive .reading-controls, #math-demo .demo-interactive .player-controls { width:auto; padding:0; border:0; }
+.demo-interactive .reading-tabs, #math-demo .demo-interactive .player-tabs { flex:1 1 0%; }
+/* Prevent grid min-content sizing from pushing compact controls outside the frame. */
+.demo-interactive .reading-player, #math-demo .demo-interactive .learning-case { grid-template-columns:minmax(0,1fr); }
+.demo-interactive .reading-toolbar, #math-demo .demo-interactive .player-toolbar { min-width:0; }
+.demo-transport { width:100%; max-width:100%; }
+.demo-transport input { width:0; }
+.demo-interactive #reading-panel, #math-demo .demo-interactive #math-player-panel { grid-template-columns:minmax(0,1fr); }
+.demo-interactive .reading-workspace, .demo-interactive .reading-stage-heading { min-width:0; width:100%; }
+@media(max-width:760px) { .demo-interactive .reading-background-preview { margin-top:5px; } }
+/* Closed reading panes must hand outward endpoint gestures back to the page. */
+.demo-interactive .reading-board, .demo-interactive .reading-evidence, .demo-interactive .reading-feedback-body, #math-demo .demo-interactive .learning-scroll, #math-demo .demo-interactive .textbook-tree { overscroll-behavior:auto; }
+
+/* One frame, two synchronized lanes, and a shared transport beneath both. */
+.reading-evolution-layout.demo-interactive, #math-demo .math-evolution-layout.demo-interactive { gap:0; height:604px; grid-template-rows:minmax(0,1fr) 48px; border:1px solid #cfdded; border-radius:12px; overflow:hidden; background:#fff; box-shadow:0 3px 14px #345b8c06; }
+.reading-evolution-layout.demo-interactive .reading-player, #math-demo .math-evolution-layout.demo-interactive .learning-case { height:100%; min-height:0; grid-template-rows:44px minmax(0,1fr); border:0; border-radius:0; overflow:hidden; }
+.reading-evolution-layout.demo-interactive .reading-feedback, #math-demo .math-evolution-layout.demo-interactive .reading-feedback { height:100%; min-height:0; border:0; border-left:1px solid #dce5f1; border-radius:0; background:linear-gradient(145deg,#fff,#f9fbff); }
+.demo-interactive .reading-feedback-header { min-height:44px; height:44px; padding:7px 14px; gap:8px; background:#fff; }
+.demo-interactive .reading-feedback-eyebrow { display:none; }
+.demo-interactive .reading-feedback-header h4 { margin:0; font-size:.875rem; line-height:1.5; }
+.demo-interactive .reading-agent-icon { width:27px; height:27px; border-radius:7px; }
+.demo-interactive .reading-agent-icon svg { width:21px; height:21px; }
+.demo-interactive .reading-toolbar, #math-demo .demo-interactive .player-toolbar { padding:0 12px; }
+.demo-interactive .reading-tabs, #math-demo .demo-interactive .player-tabs { max-width:none; }
+.demo-interactive .reading-tabs button, #math-demo .demo-interactive .player-tabs > button { min-height:43px; padding-block:8px; }
+.demo-controlbar { grid-column:1/-1; display:flex; align-items:center; min-width:0; gap:16px; padding:6px 14px; border-top:1px solid #dce5f1; background:#fff; z-index:7; }
+.demo-controlbar .demo-transport { flex:1; width:auto; height:30px; gap:10px; }
+.demo-controlbar .demo-position { flex-basis:126px; font-size:.75rem; color:#637c9c; }
+.demo-controlbar .demo-percent { font-size:.75rem; width:32px; }
+.demo-controlbar .reading-controls, #math-demo .demo-controlbar .player-controls { display:flex; align-items:center; gap:3px; flex-shrink:0; width:auto; padding:0; border:0; }
+.demo-controlbar .reading-controls button, #math-demo .demo-controlbar .player-controls button { display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:32px; padding:5px 8px; border:0; border-radius:5px; background:transparent; color:#55779f; font:.8125rem/1.5 var(--sans); }
+.demo-controlbar [data-reading-play], #math-demo .demo-controlbar [data-play] { background:#edf3fc; min-width:106px; }
+.demo-controlbar .reading-controls svg, #math-demo .demo-controlbar .player-controls svg { width:12px; height:12px; fill:currentColor; }
+.demo-controlbar button:hover, #math-demo .demo-controlbar button:hover { background:#e8f0fb; }
+.demo-interactive .demo-scroll-guide { bottom:60px; }
+@media(max-width:1000px) {
+ .reading-evolution-layout.demo-interactive, #math-demo .math-evolution-layout.demo-interactive { height:auto; grid-template-rows:auto auto auto; }
+ .reading-evolution-layout.demo-interactive .reading-player, #math-demo .math-evolution-layout.demo-interactive .learning-case { height:554px; }
+ .reading-evolution-layout.demo-interactive .reading-feedback, #math-demo .math-evolution-layout.demo-interactive .reading-feedback { height:auto; border-left:0; border-top:1px solid #dce5f1; }
+ .demo-controlbar { grid-row:3; }
+}
+@media(max-width:760px) {
+ .reading-evolution-layout.demo-interactive .reading-player { height:auto; grid-template-rows:44px var(--reading-panel-height); }
+ #math-demo .math-evolution-layout.demo-interactive .learning-case { height:714px; }
+ .demo-interactive .reading-feedback-header { padding-inline:14px; }
+ .demo-interactive .reading-toolbar, #math-demo .demo-interactive .player-toolbar { padding-inline:8px; }
+ .demo-controlbar { position:sticky; bottom:0; display:block; min-height:66px; padding:7px 12px; box-shadow:0 -3px 12px #345b8c05; }
+ .demo-controlbar .demo-transport { display:grid; grid-template-columns:minmax(0,1fr) 30px; grid-template-rows:24px 24px; gap:2px 8px; width:100%; height:50px; }
+ .demo-controlbar .demo-position { grid-column:1; grid-row:1; font-size:.75rem; }
+ .demo-controlbar .demo-transport input { grid-column:1; grid-row:2; width:100%; }
+ .demo-controlbar .demo-percent { grid-column:2; grid-row:2; width:30px; }
+ .demo-controlbar .reading-controls, #math-demo .demo-controlbar .player-controls { position:absolute; right:10px; top:5px; }
+ .demo-controlbar .reading-controls button, #math-demo .demo-controlbar .player-controls button { min-height:28px; padding:3px 6px; font-size:.75rem; }
+ .demo-controlbar [data-reading-play], #math-demo .demo-controlbar [data-play] { min-width:96px; }
+ .demo-interactive .demo-scroll-guide { top:auto; bottom:78px; }
+}
+/* Keep dense theorem and feedback states within the same compact frame. */
+#math-demo .demo-interactive .math-near-scene { gap:8px; }
+#math-demo .demo-interactive .math-candidate-section { padding:9px 11px; }
+#math-demo .demo-interactive .math-near-flag { padding-block:7px; }
+#math-demo .demo-interactive .theorem-scene { gap:12px; }
+#math-demo .demo-interactive .applied-estimate { padding-block:8px; }
+.demo-interactive .reading-training-absorb { height:88px; }
+.demo-interactive .reading-capability-reviews { gap:8px; margin-top:16px; }
+.demo-interactive .reading-capability-reviews button { padding:9px 11px; }
+@media(max-width:1000px) {
+ .reading-evolution-layout.demo-interactive, #math-demo .math-evolution-layout.demo-interactive { overflow:clip; }
+}
+.demo-interactive .reading-feedback-body { padding:14px; }
+.demo-interactive .reading-feedback-current { margin-bottom:10px; }
+.demo-interactive .reading-feedback-steps { margin-bottom:10px; }
+.demo-interactive .reading-feedback-detail { padding-top:14px; }
+#math-demo .demo-interactive .math-near-scene { gap:6px; }
+/* The complete textbook is loaded one section at a time inside the reader. */
+#math-demo .book-library-meta { margin:0 0 18px; color:#7186a1; font:.875rem/1.8 var(--sans); }
+#math-demo .book-chapter-intro { margin:2px 0 6px 19px; padding:3px 7px; border:0; border-radius:4px; background:#f0f5fc; color:#5579a5; font:.8125rem/1.6 var(--sans); }
+#math-demo .book-reader-toolbar { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin-bottom:22px; }
+#math-demo .book-reader-toolbar > span { color:#8190a4; font-size:.8125rem; }
+#math-demo .book-reader-content > h2 { color:#31577e; margin:0 0 24px; font:550 1.3rem/1.6 var(--sans); }
+#math-demo .book-reader-body { color:#425b77; font:1rem/1.95 var(--sans); overflow-wrap:anywhere; }
+#math-demo .book-reader-body p { margin:0 0 18px; }
+#math-demo .book-reader-body h1, #math-demo .book-reader-body h2, #math-demo .book-reader-body h3, #math-demo .book-reader-body h4 { color:#355a82; margin:24px 0 14px; font-size:1.125rem; line-height:1.7; }
+#math-demo .book-reader-body img { display:block; max-width:100%; height:auto; margin:22px auto; }
+#math-demo .book-reader-body table { max-width:100%; display:block; overflow-x:auto; border-collapse:collapse; margin:20px 0; font-size:.9375rem; }
+#math-demo .book-reader-body td, #math-demo .book-reader-body th { padding:7px 10px; border:1px solid #dae4f0; }
+#math-demo .book-reader-body ul, #math-demo .book-reader-body ol { padding-left:24px; margin-block:16px; }
+#math-demo .book-math-display { display:block; max-width:100%; overflow-x:auto; overflow-y:hidden; padding:12px 2px; margin:5px 0; text-align:center; }
+#math-demo .book-math math { font-size:1.08em; }
+#math-demo .book-math-source { white-space:pre-wrap; font:.875rem/1.8 ui-monospace,monospace; overflow-wrap:anywhere; }
+#math-demo .book-section-navigation { display:grid; grid-template-columns:1fr 1fr; gap:14px; padding-top:20px; margin-top:28px; border-top:1px solid #dce6f1; }
+#math-demo .book-section-navigation button { padding:10px 12px; border:1px solid #d6e2ef; border-radius:6px; background:#f8faff; color:#476e9b; text-align:left; font:.875rem/1.7 var(--sans); }
+#math-demo .book-section-navigation button > span { display:block; font-size:.75rem; color:#899bb0; }
+#math-demo .demo-reader .source-reader > .demo-reader-button { margin:16px 0; }
+@media(max-width:760px) { #math-demo .book-reader-content > h2 { font-size:1.125rem; } #math-demo .book-section-navigation { grid-template-columns:1fr; gap:8px; } }

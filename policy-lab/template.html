@@ -1,0 +1,44 @@
+<div id="component-shell" class="strategy-shell">
+<section class="observatory" id="observatory" aria-label="策略演化观测台">
+      <header class="toolbar">
+        <h3>实验过程全景</h3>
+        <div class="toolbar-actions">
+          <div class="search-wrap">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+            <input id="search" type="search" aria-label="搜索策略或节点" aria-controls="search-results" aria-expanded="false" autocomplete="off" placeholder="搜索策略或节点…">
+            <div id="search-results" class="search-results" hidden></div>
+          </div>
+          <button class="icon-button" id="expand" type="button" aria-label="全屏观测台"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4"/></svg></button>
+        </div>
+      </header>
+      <div class="workspace" id="workspace">
+        <div class="scene-topline">
+          <div class="view-toggle" aria-label="路径显示"><button type="button" id="view-all" aria-pressed="true">完整图谱</button><button type="button" id="view-path" aria-pressed="false">关键路径</button></div>
+        </div>
+        <div class="stage" id="stage">
+          <svg id="graph" role="group" aria-label="实验策略树，实线表示探索推进，选中时的虚线表示经验或证据引用。菱形为观测节点，方形为技能沉淀。点击查看摘要，方向键切换，加减号缩放。" tabindex="0"><g id="camera"><g id="observation-regions" aria-hidden="true"></g><g id="edges"></g><g id="observation-annotations" aria-hidden="true"></g><g id="nodes"></g></g></svg>
+          <section class="score-panel" id="score-panel" aria-label="与实验树同步的分数曲线">
+            <div class="score-header"><h4>AA-LCR</h4><span class="score-gain">+34.67 pp</span></div>
+            <svg class="score-chart" viewBox="0 0 300 128" role="group" aria-label="AA-LCR 实验分数曲线"></svg>
+          </section>
+          <div class="node-tooltip" id="tooltip" hidden></div>
+          <p class="empty-state" id="empty-state" hidden>没有匹配的节点</p>
+        <aside class="inspector" id="inspector" aria-label="节点详情" hidden>
+          <div class="inspector-heading"><span>节点摘要</span><button class="icon-button" id="detail-close" type="button" aria-label="关闭节点详情"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div>
+          <div class="node-detail" id="node-detail" aria-live="polite" aria-atomic="true"></div>
+        </aside>
+        </div>
+        <div class="scene-bottomline">
+          <div class="legend" aria-label="节点分类编码图例"></div>
+          <div class="zoom-controls"><button type="button" id="zoom-out" aria-label="缩小">−</button><button type="button" id="zoom-fit" aria-label="适配全图">适配</button><button type="button" id="zoom-in" aria-label="放大">+</button></div>
+        </div>
+        <div class="graph-hint"><span class="hint-main">模块内滚动回放 · 移出可继续浏览页面 <span>·</span> 点击节点追溯经验</span><span id="reference-note" class="reference-note" hidden>虚线：当前节点引用的经验或证据</span></div>
+      </div>
+      <footer class="playback">
+        <button id="play" class="play-button" type="button" aria-label="播放演化"><svg id="play-symbol" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5 15 10 7 15.5Z" fill="currentColor" stroke="none"/></svg></button>
+        <button id="restart" class="icon-button restart" type="button" aria-label="从头回放"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6a6 6 0 1 1-1 7M5 2v5h5"/></svg></button>
+        <div class="scrubber"><div class="scrubber-head"><span id="progress-label">完整研究过程 · 51 个节点</span><span id="progress-count">51 / 51</span></div><input id="timeline" type="range" min="0" max="50" step="1" value="50" aria-label="演化进度"><div class="phase-ticks"><button type="button" data-phase="baseline" data-chapter="0" aria-label="答案形式" data-short="形式">答案形式</button><button type="button" data-phase="006" data-chapter="1" aria-label="数据配比" data-short="配比">数据配比</button><button type="button" data-phase="016" data-chapter="2" aria-label="复现与沉淀" data-short="复现">复现与沉淀</button><button type="button" data-phase="023" data-chapter="3" aria-label="输出异常排查" data-short="排查">输出异常排查</button><button type="button" data-phase="027" data-chapter="4" aria-label="观测升级" data-short="观测">观测升级</button><button type="button" data-phase="030" data-chapter="5" aria-label="验证与复用" data-short="复用">验证与复用</button></div></div>
+        <button id="speed" class="speed" type="button" aria-label="播放速度 2 倍">2×</button>
+      </footer>
+    </section>
+</div>

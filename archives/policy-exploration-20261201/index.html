@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sage Evolve · 原版策略探索动画备份</title><link rel="icon" href="./favicon.svg"><link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./observation-native.css">
+<link rel="stylesheet" href="./math-case.css">
+<link rel="stylesheet" href="./reading-case.css">
+<link rel="stylesheet" href="./reading-materials.css">
+<link rel="stylesheet" href="./evolution.css">
+<link rel="stylesheet" href="./policy-observatory.css">
+<link rel="stylesheet" href="./comparison.css">
+<link rel="stylesheet" href="./overview-benchmarks.css"><style>body{margin:0}.page-content{padding-inline:0!important;margin-top:0!important}#policy-exploration{padding-top:32px}.archive-note{max-width:1000px;margin:16px auto;padding:0 40px;color:#7c8ba1;font-size:13px;line-height:1.8}</style><script type="module" src="./policy-observatory.js"></script></head><body><div class="page-content"><main><section id="policy-exploration" class="policy-story section-pad" aria-labelledby="policy-story-title">
+      <div class="container">
+        <div class="section-heading policy-story-heading">
+          <div>
+            <h2 id="policy-story-title">在实验分叉中寻找更优策略。</h2>
+            <p class="section-intro policy-story-intro">从一个想法出发，观察策略如何分叉、突破与验证。</p>
+          </div>
+        </div>
+<section class="policy-observatory" id="policy-observatory" aria-label="策略演化观测台">
+      <div class="graph-toolbar">
+        <div class="panel-title"><h2>策略演化图</h2></div>
+        <div class="toolbar-actions"><div class="search-wrap"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="policy-search" placeholder="搜索策略或节点…" autocomplete="off" aria-label="搜索策略或节点" aria-controls="policy-search-results" aria-expanded="false"><button id="policy-search-clear" class="search-clear" aria-label="清除搜索" hidden>×</button><div id="policy-search-results" class="search-results" hidden></div></div><button class="icon-button" id="policy-expand" aria-label="全屏观测台" title="全屏观测台"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m6 0h4v-4"/></svg></button></div>
+      </div>
+      <div class="workspace">
+        <div class="visualization">
+          <div class="scene-topline"><button class="replay-state" id="policy-replay-state" type="button" aria-pressed="true">随滚动演化</button><div class="view-toggle" aria-label="路径显示"><button class="active" id="policy-view-all" aria-pressed="true">完整图谱</button><button id="policy-view-best" aria-pressed="false">突破路径</button></div></div>
+          <div class="stage" id="policy-stage">
+            <svg id="policy-graph" viewBox="0 0 1100 590" role="group" aria-label="可点击的实验树，支持方向键切换节点、加减号缩放" tabindex="0">
+              <g id="policy-camera"><g id="policy-edge-layer"></g><g id="policy-node-layer"></g></g>
+            </svg>
+            <div id="policy-node-tooltip" role="tooltip" hidden></div>
+            <div class="graph-empty" id="policy-graph-empty" hidden>没有匹配的实验节点</div>
+          </div>
+          <div class="scene-bottomline"><div class="legend" aria-label="节点结论图例"><span><i class="dot improved"></i>改进</span><span><i class="dot regressed"></i>回退</span><span><i class="dot neutral"></i>中性</span><span><i class="dot planned"></i>计划</span></div><div class="zoom-controls"><button id="policy-zoom-out" aria-label="缩小">−</button><button id="policy-zoom-reset" aria-label="适配全图">适配</button><button id="policy-zoom-in" aria-label="放大">+</button></div></div>
+          <p class="graph-hint">滚动展开分支 <span>·</span> 点击节点查看策略</p>
+        </div>
+        <aside class="inspector" id="policy-inspector" aria-label="所选节点的策略信息" hidden><div class="inspector-heading"><span>节点详情</span><button class="icon-button" id="policy-detail-close" aria-label="关闭节点详情"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15"/></svg></button></div><div id="policy-node-detail" class="node-detail" aria-live="polite" aria-atomic="true"></div></aside>
+      </div>
+      <div class="playback">
+        <div class="playback-main"><button id="policy-play" class="play-button" aria-label="暂停演化回放"><svg id="policy-play-symbol" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5v10M13 5v10"/></svg></button><button id="policy-restart" class="icon-button restart" aria-label="从头回放" title="从头回放"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 6a6 6 0 1 1-1 7M5 2v5h5"/></svg></button><div class="scrubber"><div class="scrubber-head"><span id="policy-progress-label">BASELINE</span><span id="policy-progress-count">01 <i>/ 30</i></span></div><input type="range" id="policy-timeline" min="1" max="30" value="1" aria-label="演化进度"><div class="phase-ticks"><span>答案形式</span><span>数据配比</span><span>复现验证</span><span>终止诊断</span></div></div><button id="policy-speed" class="speed" aria-label="播放速度 1 倍">1×</button></div>
+      </div>
+    </section>
+      </div>
+    </section></main></div><p class="archive-note">原版策略探索动画 · 保存于 2026-12-01 · 线上版本 141</p></body></html>
