@@ -117,8 +117,9 @@ svg { display: block; }
 .control-button:hover { background: #eff4fc; color: var(--blue); }
 .control-button:first-child { border-color: #dce5f2; background: #f9fbfe; color: var(--blue); min-width: 76px; }
 .speed-control { min-width: 46px; }
-.diagram-frame { padding: 14px 22px 0; }
-#loop-diagram { width: 100%; height: auto; }
+.diagram-frame { padding: 14px 22px 0; overflow-x: auto; overscroll-behavior-x: contain; }
+#loop-diagram { width: 100%; min-width: 54rem; height: auto; }
+.diagram-scroll-hint { margin: 0; padding: 0 14px 14px; color: var(--muted); font-size: .875rem; text-align: center; }
 .loop-track { fill: none; stroke-width: 1.5; }
 .model-track { stroke: #c2d4ed; }
 .obs-track { stroke: #d2d5e8; }
@@ -153,7 +154,6 @@ svg { display: block; }
 .diagram-node.active .node-title { fill: var(--blue); }
 .diagram-node.obs-node.active rect { fill: #f0f2fc; stroke: var(--indigo); }
 .diagram-node.obs-node.active .node-title { fill: #6e76aa; }
-.compact-loop-map { display: none; }
 .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .demo-card { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: white; }
 .demo-art { height: 260px; position: relative; overflow: hidden; }
@@ -221,7 +221,6 @@ dialog h2 { font-size: 1.5rem; line-height: 1.5; font-weight: 550; }
 dialog > .button { width: 100%; margin-top: 28px; }
 @keyframes orbit-stream { to { stroke-dashoffset: -1035; } }
 @keyframes flow-track { to { stroke-dashoffset: -380; } }
-@keyframes compact-orbit { to { transform: rotate(360deg); } }
 @media (max-width: 1100px) {
   :root { --section-gap: 64px; }
   .container { padding-inline: 32px; }
@@ -233,28 +232,6 @@ dialog > .button { width: 100%; margin-top: 28px; }
   .section-intro { font-size: 1rem; }
   .demo-card-body { padding-inline: 26px; }
   .demo-card-body h3 { font-size: 1.5rem; }
-}
-@media (max-width: 1440px) {
-  #loop-diagram { display: none; }
-  .compact-loop-map { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 25px 10px; }
-  .compact-loop { padding: 20px 18px; border: 1px solid #dce7f7; border-radius: 10px; background: #f6f9fe; }
-  .compact-observation { background: #f8f9fe; border-color: #e3e7f6; }
-  .compact-loop-header { display: flex; align-items: center; gap: 10px; margin: 0 7px 15px; }
-  .compact-loop-header strong { font-size: 1rem; font-weight: 550; color: #6886af; }
-  .compact-observation .compact-loop-header strong { color: #808cb8; }
-  .compact-orbit { display: block; font-size: 25px; line-height: 1; color: #90aed7; }
-  .compact-observation .compact-orbit { color: #a9b7db; }
-  .engine.is-playing .compact-loop.is-active .compact-orbit { animation: compact-orbit 2s linear infinite; }
-  .compact-node { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 10px 14px; border: 1px solid transparent; border-radius: 6px; background: none; text-align: left; font-size: 1rem; color: #748eb4; }
-  .compact-node::before { content: ''; display: block; width: 6px; height: 6px; flex-shrink: 0; border: 1px solid #bfcee5; border-radius: 50%; }
-  .compact-node:hover { background: #eaf2fe; }
-  .compact-node.active { background: #e5efff; border-color: #bed3ef; color: var(--blue); font-weight: 550; }
-  .compact-node.active::before { background: var(--blue); border-color: var(--blue); }
-  .compact-observation .compact-node { color: #8b97bb; }
-  .compact-observation .compact-node::before { border-color: #ccd6ef; }
-  .compact-observation .compact-node:hover { background: #eef2fd; }
-  .compact-observation .compact-node.active { background: #e9effe; color: #6e7dad; border-color: #cbd7f2; }
-  .compact-observation .compact-node.active::before { background: var(--indigo); border-color: var(--indigo); }
 }
 @media (max-width: 800px) {
   .container { padding-inline: 25px; }
@@ -314,13 +291,7 @@ dialog > .button { width: 100%; margin-top: 28px; }
   .engine-caption { font-size: 1rem; }
   .engine-controls { width: 100%; justify-content: space-between; }
   .control-button { font-size: .875rem; padding: 8px 10px; }
-  .diagram-frame { padding: 0 12px; }
-  .compact-loop-map { gap: 10px; padding: 12px 0 22px; }
-  .compact-loop { padding: 14px 7px 11px; border-radius: 8px; }
-  .compact-loop-header { gap: 6px; margin: 0 4px 12px; }
-  .compact-loop-header strong { font-size: .875rem; white-space: nowrap; }
-  .compact-orbit { font-size: 21px; }
-  .compact-node { font-size: .9375rem; gap: 8px; padding: 9px 9px; min-height: 46px; }
+  .diagram-frame { padding: 14px 12px 0; }
   .demo-grid { grid-template-columns: 1fr; gap: 24px; }
   .demo-art { height: 250px; }
   .demo-card-body { padding: 15px 26px 28px; }
