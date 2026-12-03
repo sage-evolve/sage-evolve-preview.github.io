@@ -100,9 +100,9 @@
   <main id="main">
     <section id="introduction" class="research-introduction container" aria-label="Sage Evolve 框架介绍">
       <div class="introduction-copy">
-        <p>我们推出 Sage Evolve 1.0，一个由黑盒动态能力观测驱动的大模型后训练自进化框架。围绕明确的能力目标，Sage Evolve 让研究 Agent 自主完成能力诊断、实验规划、数据构建、模型训练与效果验证，将后训练组织为持续迭代、可验证的研究闭环。</p>
-        <p>Sage Evolve 的核心是让评测与模型共同进化。基准测试提供稳定对照，能力观测组件 Sage Atlas 则以多维能力矩阵组织动态题库，持续发现能力缺口。当现有观测下的模型优化进入平台期时，动态观测循环拓展覆盖范围、升级挑战难度，为下一轮优化提供新方向。观测更新与模型训练保持隔离，研究 Agent 通过受控接口获取评测反馈，降低评测投机带来的虚假收益。</p>
-        <p>随着实验推进，Sage Evolve 将每轮的研究假设、实验结果与执行经验沉淀为可追溯、可复用的实验记忆和技能，让研究方法也随之演进。目前，Sage Evolve 已在 35B 规模模型的后训练上完成验证，在多项评测中取得跨版本优势，展现了这一框架持续推动模型能力提升的实际成效。</p>
+        <p>上海人工智能实验室开源后训练自进化框架 Sage Evolve 1.0，通过模型优化与动态观测相互驱动的双循环，持续发现能力短板、验证优化方案。框架将能力诊断、实验规划、数据构建、模型训练与效果验证组织为持续迭代的研究闭环，并将每轮后训练经验沉淀为可追溯、可复用的实验记忆和技能。</p>
+        <p>Sage Evolve 将评测从一套固定考题升级为由动态题库、能力矩阵与黑盒隔离共同支撑的观测体系。动态能力观测组件 Sage Atlas 以细粒度能力矩阵定位覆盖盲区与饱和考点，在模型进入平台期时触发题库更新、抬升任务难度。观测独立于训练反馈，对训练侧屏蔽题目、出题策略与评分细节，为下一轮优化提供独立、动态、可信的评测反馈。</p>
+        <p>基于 Sage Evolve 框架，我们在 35B 规模模型上开展后训练实践，推出 Sage-Evolve-35B。以公开可复现的 35B 量级基座模型为起点，该模型在长上下文、多文档任务、指令遵循、代码生成等多项通用能力任务上，相比多个版本对照模型取得稳定且显著的性能提升。框架支持接入不同 harness 与训练引擎，便于研究团队在既有流程上接入自进化闭环。</p>
       </div>
       <figure id="overview-benchmarks" class="overview-benchmarks" aria-label="Sage-Evolve-35B 与其他模型的十二项评测对比" aria-describedby="overview-benchmark-instructions">
         <div class="ov-benchmark-grid"></div>
