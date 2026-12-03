@@ -2,7 +2,7 @@
 .reading-case *, .reading-case *::before, .reading-case *::after { box-sizing: border-box; }
 .reading-case [hidden] { display: none !important; }
 .reading-case-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 10px; }
-.reading-case-heading h3 { color: #000; font-size: 1.875rem; line-height: 1.5; font-weight: 550; letter-spacing: -.035em; }
+.reading-case-heading h3 { color: #000; font-size: clamp(1.25rem, 2vw, 1.5rem); line-height: 1.5; font-weight: 550; letter-spacing: -.035em; }
 .reading-case-kind { flex-shrink: 0; color: #73849c; font-size: .8125rem; }
 .reading-case-intro { color: #000; font-size: 1.0625rem; line-height: 1.85; margin-bottom: 23px; }
 .reading-question { padding: 18px 22px; border: 1px solid #dce5f0; border-radius: 9px; background: #fff; }
@@ -106,13 +106,11 @@
   .reading-document-grid.is-filtered .reading-doc { min-height: 64px; }
   .reading-document-grid.is-filtered .reading-doc-name { font-size: .875rem; }
   .reading-document-grid.is-filtered .reading-doc-state { position: absolute; top: 4px; right: 8px; }
-  .reading-case-heading h3 { font-size: 1.5rem; }
 }
 @media (max-width: 480px) {
   .reading-case { margin-top: 34px; padding-top: 25px; }
   .reading-case-heading { gap: 8px; }
   .reading-case-kind { font-size: .75rem; }
-  .reading-case-heading h3 { font-size: 1.35rem; }
   .reading-case-intro { font-size: 1rem; }
   .reading-question { padding: 15px 16px; }
   .reading-question h4 { font-size: 1rem; }
