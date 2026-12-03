@@ -1,6 +1,6 @@
 export const models = [
   {
-    "name": "Sage Evolve",
+    "name": "Sage-Evolve-35B",
     "logo": "./assets/shusheng-logo.png",
     "color": "#2F77F5",
     "scoreColor": "#174896"

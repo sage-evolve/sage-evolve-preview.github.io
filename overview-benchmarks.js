@@ -1,4 +1,4 @@
-import { models, benchmarks } from './overview-benchmarks-data.mjs?v=deepseek-advancedif-20261201';
+import { models, benchmarks } from './overview-benchmarks-data.mjs?v=legend-rows-20261203';
 
 const root = document.querySelector('#overview-benchmarks');
 if (root) {
@@ -25,7 +25,7 @@ if (root) {
     }
   }
 
-  for (const indices of [[0, 1, 2], [3, 4, 5, 6]]) {
+  for (const indices of [[0, 1, 2, 3, 4], [5, 6]]) {
     const row = document.createElement('div');
     row.className = 'ov-legend-row';
     for (const index of indices) {
@@ -49,11 +49,8 @@ if (root) {
       const name = document.createElement('span');
       if (index === 0) {
         const title = document.createElement('strong');
-        title.textContent = 'Sage Evolve';
-        const base = document.createElement('span');
-        base.className = 'ov-legend-base';
-        base.textContent = ' (Qwen3.5-35B-A3B-Base)';
-        name.append(title, base);
+        title.textContent = model.name;
+        name.append(title);
       } else {
         name.textContent = model.name;
       }
@@ -92,7 +89,7 @@ if (root) {
   }
 
   function showTooltip(bar, benchmark, index, pointer) {
-    tooltipModel.textContent = index === 0 ? 'Sage Evolve (Qwen3.5-35B-A3B-Base)' : models[index].name;
+    tooltipModel.textContent = models[index].name;
     tooltipScore.textContent = `${benchmark.title} · ${benchmark.labels[index]}`;
     tooltip.hidden = false;
     bar.setAttribute('aria-describedby', tooltip.id);

@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="./evolution.css?v=clean-copy-20261127">
   <link rel="stylesheet" href="./policy-integration.css?v=strategy-lab-20261201">
   <link rel="stylesheet" href="./comparison.css?v=reference-models-gray-20261130">
-  <link rel="stylesheet" href="./overview-benchmarks.css?v=20261130-title-grouping">
+  <link rel="stylesheet" href="./overview-benchmarks.css?v=legend-rows-20261203">
   <script src="./app.js?v=nested-toc-20261127" type="module"></script>
   <script src="./cover.js?v=cover-entry-hint-20261203" type="module"></script>
   <script src="./observation-figures.js?v=trackpad-handoff-20261127" type="module"></script>
@@ -27,7 +27,7 @@
   <script src="./evolution.js?v=remove-best-version-20261130" type="module"></script>
   <script src="./policy-lab/mount.js?v=readable-node-caption-20261201" type="module"></script>
   <script src="./comparison.js?v=deepseek-advancedif-20261201" type="module"></script>
-  <script src="./overview-benchmarks.js?v=deepseek-advancedif-20261201" type="module"></script>
+  <script src="./overview-benchmarks.js?v=legend-rows-20261203" type="module"></script>
 </head>
 <body class="cover-opening">
   <a class="skip-link" href="#main">跳转到主要内容</a>
@@ -96,7 +96,7 @@
         <p>Sage Evolve 的核心是让评测与模型共同进化。基准测试提供稳定对照，能力观测组件 Sage Atlas 则以多维能力矩阵组织动态题库，持续发现能力缺口。当现有观测下的模型优化进入平台期时，动态观测循环拓展覆盖范围、升级挑战难度，为下一轮优化提供新方向。观测更新与模型训练保持隔离，研究 Agent 通过受控接口获取评测反馈，降低评测投机带来的虚假收益。</p>
         <p>随着实验推进，Sage Evolve 将每轮的研究假设、实验结果与执行经验沉淀为可追溯、可复用的实验记忆和技能，让研究方法也随之演进。目前，Sage Evolve 已在 35B 规模模型的后训练上完成验证，在多项评测中取得跨版本优势，展现了这一框架持续推动模型能力提升的实际成效。</p>
       </div>
-      <figure id="overview-benchmarks" class="overview-benchmarks" aria-label="Sage Evolve 与其他模型的十二项评测对比" aria-describedby="overview-benchmark-instructions">
+      <figure id="overview-benchmarks" class="overview-benchmarks" aria-label="Sage-Evolve-35B 与其他模型的十二项评测对比" aria-describedby="overview-benchmark-instructions">
         <div class="ov-benchmark-grid"></div>
         <div class="ov-benchmark-legend" aria-label="模型图例"></div>
         <figcaption id="overview-benchmark-instructions" class="cover-sr">各子图从左到右的模型顺序与图例一致。悬浮或聚焦柱体查看完整模型名与分数，其他柱体保持原样；在各评测中使用左右方向键切换模型。点击图例可高亮同一模型在所有评测中的表现。RebuttalBench 已换算为百分制，全部分数保留一位小数。</figcaption>

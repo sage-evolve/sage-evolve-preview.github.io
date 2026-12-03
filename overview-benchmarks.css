@@ -24,14 +24,14 @@
   font-weight: 400;
   line-height: 1.5;
   text-align: left;
+  white-space: nowrap;
   transition: opacity .2s, color .2s;
 }
 .ov-legend-item:hover, .ov-legend-item[aria-pressed="true"] { color: #174896; }
 .ov-legend-item strong { font-weight: 700; }
-.ov-legend-item .ov-legend-base { font-weight: 400; }
 .ov-swatch { display: inline-block; width: .65rem; height: .65rem; flex: 0 0 .65rem; border-radius: 1px; background: var(--ov-color); }
 .ov-legend-logo { width: .875rem; height: .875rem; flex: 0 0 .875rem; object-fit: contain; mix-blend-mode: multiply; }
-.ov-larger-label { padding-left: 1rem; border-left: 1px dashed #c2c7ce; color: #858585; font-size: .875rem; font-style: italic; white-space: nowrap; }
+.ov-larger-label { color: #858585; font-size: .875rem; font-style: italic; white-space: nowrap; }
 .ov-benchmark-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 1.65rem; }
 .ov-benchmark-panel { min-width: 0; }
 .ov-benchmark-panel h3 { margin: 0; color: #242424; font-size: .875rem; font-weight: 700; line-height: 1.4; text-align: center; white-space: nowrap; }
@@ -101,7 +101,6 @@
   .ov-benchmark-grid { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
   .ov-benchmark-plot { height: 11.5rem; column-gap: .55rem; }
   .ov-legend-row { justify-content: flex-start; gap: .5rem .9rem; }
-  .ov-larger-label { padding-left: 0; border-left: 0; }
   .ov-benchmark-panel h3 { font-size: .9375rem; }
 }
 @media (prefers-reduced-motion: reduce) {
