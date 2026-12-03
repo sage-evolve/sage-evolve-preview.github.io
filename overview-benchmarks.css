@@ -42,6 +42,7 @@
   align-items: end;
   column-gap: .24rem;
   height: 10rem;
+  margin-bottom: 1.5rem;
   border-bottom: 1px solid #d9d9d9;
 }
 .ov-bar {
@@ -62,6 +63,7 @@
 .ov-bar-fill { position: absolute; inset: 0 9%; border-radius: 4px; background: var(--ov-color); transform-origin: center bottom; transition: transform .23s cubic-bezier(.2,.7,.3,1), filter .23s, box-shadow .23s; }
 .ov-bar-score { position: absolute; top: .24rem; left: 50%; color: var(--ov-score-color); font: 400 .71875rem/1.25 Arial, sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
 .ov-bar-logo { position: absolute; bottom: calc(100% + .4rem); left: 50%; width: 1rem; height: 1rem; object-fit: contain; transform: translateX(-50%); pointer-events: none; mix-blend-mode: multiply; transition: transform .23s; }
+.ov-bar-label { position: absolute; top: calc(100% + .35rem); left: 50%; color: #666; font: 400 .8125rem/1.3 Arial, sans-serif; white-space: nowrap; transform: translateX(-50%); pointer-events: none; }
 .ov-bar.is-sage .ov-bar-score, .ov-bar.is-short .ov-bar-score { top: auto; bottom: calc(100% + .25rem); }
 .ov-bar.is-sage .ov-bar-score { font-size: .8125rem; font-weight: 700; }
 .ov-bar.is-sage .ov-bar-logo { bottom: calc(100% + 1.45rem); width: 1.125rem; height: 1.125rem; }

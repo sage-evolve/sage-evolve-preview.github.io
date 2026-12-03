@@ -1,5 +1,5 @@
 import { t, onLanguageChange } from './i18n.js?v=bilingual-20261203';
-import { models, benchmarks } from './overview-benchmarks-data.mjs?v=legend-rows-20261203';
+import { models, benchmarks } from './overview-benchmarks-data.mjs?v=qwen-axis-labels-20261203';
 
 const root = document.querySelector('#overview-benchmarks');
 if (root) {
@@ -138,6 +138,13 @@ if (root) {
       score.className = 'ov-bar-score';
       score.textContent = benchmark.labels[index];
       bar.append(fill, score, image(model.logo, 'ov-bar-logo'));
+      if (model.axisLabel) {
+        const label = document.createElement('span');
+        label.className = 'ov-bar-label';
+        label.textContent = model.axisLabel;
+        label.setAttribute('aria-hidden', 'true');
+        bar.append(label);
+      }
       bar.addEventListener('pointerenter', event => showTooltip(bar, benchmark, index, event));
       bar.addEventListener('pointermove', event => { if (!tooltip.hidden) positionTooltip(bar, event); });
       bar.addEventListener('pointerleave', hideTooltip);

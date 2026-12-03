@@ -7,24 +7,28 @@ export const models = [
   },
   {
     "name": "Qwen3.5-35B-A3B-Base",
+    "axisLabel": "base",
     "logo": "./assets/benchmark-qwen.png",
     "color": "#E8E8E8",
     "scoreColor": "#666666"
   },
   {
     "name": "Qwen3.5-35B-A3B",
+    "axisLabel": "3.5",
     "logo": "./assets/benchmark-qwen.png",
     "color": "#DDDDDD",
     "scoreColor": "#555555"
   },
   {
     "name": "Qwen3.6-35B-A3B",
+    "axisLabel": "3.6",
     "logo": "./assets/benchmark-qwen.png",
     "color": "#D3D3D3",
     "scoreColor": "#555555"
   },
   {
     "name": "Qwen3.8-27B",
+    "axisLabel": "3.8",
     "logo": "./assets/benchmark-qwen.png",
     "color": "#C8C8C8",
     "scoreColor": "#555555"
