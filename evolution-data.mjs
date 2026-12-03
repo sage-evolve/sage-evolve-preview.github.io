@@ -19,7 +19,7 @@ export const stages = [
   {
     "iteration": 0,
     "key": "Qwen3.5-35B-A3B-Base",
-    "label": "Base",
+    "label": "Qwen3.5-35B-A3B-Base",
     "sourceColumn": 4
   },
   {

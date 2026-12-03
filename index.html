@@ -24,7 +24,7 @@
   <script src="./observation-figures.js?v=trackpad-handoff-20261127" type="module"></script>
   <script src="./math-case.js?v=internal-reader-1" type="module"></script>
   <script src="./reading-case.js?v=shared-frame-1" type="module"></script>
-  <script src="./evolution.js?v=remove-best-version-20261130" type="module"></script>
+  <script src="./evolution.js?v=named-baseline-20261203" type="module"></script>
   <script src="./policy-lab/mount.js?v=readable-node-caption-20261201" type="module"></script>
   <script src="./comparison.js?v=deepseek-advancedif-20261201" type="module"></script>
   <script src="./overview-benchmarks.js?v=legend-rows-20261203" type="module"></script>
@@ -186,9 +186,9 @@
         <div id="policy-observatory" class="strategy-lab-host" aria-label="策略探索实验全景" aria-busy="true"></div>
         <p class="policy-integration-note">模块内滚动回放 · 移出可继续浏览页面 · 点击节点追溯经验</p>
         <div id="evolution" class="evolution" role="group" aria-label="各项基准的迭代表现" aria-describedby="evolution-intro">
-          <p id="evolution-intro" class="section-intro evolution-intro">实验经验能否转化为能力提升，需要在持续评测中验证。以下以 Base 为起点，追踪多项基准随训练迭代的表现，观察能力提升的幅度与稳定性。</p>
+          <p id="evolution-intro" class="section-intro evolution-intro">Sage Evolve 以 Qwen3.5-35B-A3B-Base 为起点，将策略探索与经验复用转化为长上下文、指令遵循和代码生成等能力的持续提升。</p>
           <div class="evolution-key">
-            <div class="evolution-legend" aria-label="图例"><span><i class="evolution-legend-blue" aria-hidden="true"></i><span id="evolution-legend-label">历轮最高</span></span><span><i class="evolution-legend-base" aria-hidden="true"></i>Base 起点</span></div>
+            <div class="evolution-legend" aria-label="图例"><span><i class="evolution-legend-blue" aria-hidden="true"></i><span id="evolution-legend-label">历轮最高</span></span><span><i class="evolution-legend-base" aria-hidden="true"></i>Qwen3.5-35B-A3B-Base 起点</span></div>
             <button type="button" id="evolution-view-toggle" class="evolution-view-toggle" aria-label="显示每轮实际表现" aria-pressed="false" aria-controls="evolution-grid">查看每轮表现</button>
           </div>
           <div class="evolution-grid" id="evolution-grid"></div>

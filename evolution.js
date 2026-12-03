@@ -1,4 +1,4 @@
-import { stages, benchmarks } from './evolution-data.mjs';
+import { stages, benchmarks } from './evolution-data.mjs?v=named-baseline-20261203';
 
 const grid = document.querySelector('#evolution-grid');
 const ns = 'http://www.w3.org/2000/svg';
@@ -138,11 +138,11 @@ for (const [index, benchmark] of benchmarks.entries()) {
     const label = view === 'best' ? '历轮最高' : '每轮实际';
     const difference = latest - base;
     gain.textContent = `${difference >= 0 ? '+' : '−'}${score(Math.abs(difference))}`;
-    gain.title = `${label}相对 Base 的变化`;
+    gain.title = `${label}相对 ${stages[0].label} 的变化`;
     line.setAttribute('d', values.map((value, iteration) => iteration === 0 ? `M${x(0)} ${y(value)}` : `H${x(iteration)}V${y(value)}`).join(''));
     dots.forEach((dot, iteration) => dot.setAttribute('cy', y(values[iteration])));
     svgTitle.textContent = `${name} ${label}表现曲线`;
-    svg.setAttribute('aria-label', `${name}，${label}视图：Base ${score(base)}，迭代 ${lastIteration} ${score(latest)}。左右方向键查看各轮得分，Home 和 End 查看首尾。`);
+    svg.setAttribute('aria-label', `${name}，${label}视图：${stages[0].label} ${score(base)}，迭代 ${lastIteration} ${score(latest)}。左右方向键查看各轮得分，Home 和 End 查看首尾。`);
   }
   article.append(svg, tooltip, announcement);
   grid.append(article);
