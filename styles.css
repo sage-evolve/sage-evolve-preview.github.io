@@ -45,8 +45,8 @@ svg { display: block; }
 .resource-link:hover { color: var(--blue); }
 .resource-link:hover img { opacity: .8; }
 .report-link { white-space: nowrap; font-size: .875rem; }
-.language-switch { display: inline-flex; align-items: center; flex-shrink: 0; gap: 2px; padding: 4px; border: 1px solid #adc6ff; border-radius: 999px; background: #fff; box-shadow: 0 3px 12px #3864ab14; font-size: .875rem; }
-.language-switch button { min-width: 48px; min-height: 30px; padding: 4px 8px; border: 0; border-radius: 999px; background: transparent; color: #63718a; line-height: 1.4; transition: background-color .15s, color .15s, box-shadow .15s; }
+.language-switch { display: inline-flex; align-items: center; flex-shrink: 0; gap: 2px; padding: 3px; border: 1px solid #adc6ff; border-radius: 999px; background: #fff; box-shadow: 0 3px 12px #3864ab14; font-size: .8125rem; }
+.language-switch button { min-width: 42px; min-height: 26px; padding: 2px 7px; border: 0; border-radius: 999px; background: transparent; color: #63718a; line-height: 1.4; transition: background-color .15s, color .15s, box-shadow .15s; }
 .language-switch button:hover { background: #f0f5ff; color: #245de7; }
 .language-switch button[aria-pressed="true"] { background: #245de7; color: #fff; box-shadow: 0 2px 6px #285ce835; font-weight: 550; }
 .language-switch button[aria-pressed="true"]:hover { background: #1e50d0; }
@@ -401,8 +401,8 @@ html[lang="en"] .compact-node { overflow-wrap: anywhere; }
 @media (max-width: 600px) {
   .site-header .nav-shell { gap: 6px; padding-inline: 10px; }
   .site-header .brand { gap: 5px; }
-  .language-switch { gap: 2px; padding: 3px; }
-  .language-switch button { min-width: 39px; min-height: 28px; padding: 3px 5px; }
+  .language-switch { gap: 2px; padding: 2px; }
+  .language-switch button { min-width: 36px; min-height: 24px; padding: 2px 5px; }
   .toc-toggle { min-width: 32px; padding-inline: 7px; font-size: 0; }
   .toc-toggle::before { content: ''; display: block; width: 16px; height: 14px; background: linear-gradient(currentColor, currentColor) top / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) bottom / 100% 1.5px no-repeat; }
   .resource-links { gap: 2px; }
@@ -419,7 +419,7 @@ html[lang="en"] .compact-node { overflow-wrap: anywhere; }
   .resource-links { gap: 2px; }
   .resource-link { width: 28px; }
   .language-switch { gap: 0; padding: 2px; }
-  .language-switch button { min-width: 36px; padding-inline: 4px; }
+  .language-switch button { min-width: 34px; padding-inline: 4px; }
 }
 
 /* Allow academic English labels to wrap within the existing case players. */
