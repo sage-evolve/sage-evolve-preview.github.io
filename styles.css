@@ -45,10 +45,11 @@ svg { display: block; }
 .resource-link:hover { color: var(--blue); }
 .resource-link:hover img { opacity: .8; }
 .report-link { white-space: nowrap; font-size: .875rem; }
-.language-switch { display: inline-flex; align-items: center; flex-shrink: 0; gap: 2px; padding: 2px 4px; border: 1px solid var(--line); border-radius: 6px; font-size: .875rem; color: #8a98ad; }
-.language-switch button { min-width: 32px; min-height: 36px; padding: 4px; border: 0; border-radius: 3px; background: transparent; color: #6c7b92; }
-.language-switch button[aria-pressed="true"] { color: var(--blue); font-weight: 650; }
-.language-switch button:hover { background: #edf3fc; color: var(--blue); }
+.language-switch { display: inline-flex; align-items: center; flex-shrink: 0; gap: 2px; padding: 2px 4px; border: 1px solid #b5cbee; border-radius: 6px; background: #e7f0ff; box-shadow: 0 2px 8px #31578d14; font-size: .875rem; color: #7a94b5; }
+.language-switch button { min-width: 32px; min-height: 36px; padding: 4px; border: 0; border-radius: 3px; background: transparent; color: #54749a; transition: background-color .15s, color .15s; }
+.language-switch button:hover { background: #d5e4fa; color: var(--blue); }
+.language-switch button[aria-pressed="true"] { background: var(--blue); color: #fff; font-weight: 650; }
+.language-switch button[aria-pressed="true"]:hover { background: #23477f; }
 .page-content { position: relative; z-index: 2; padding-inline: var(--toc-width); margin-top: calc(-1 * var(--introduction-overlap, 0px)); }
 .page-toc { position: fixed; z-index: 20; inset: var(--header-height) auto 0 0; width: var(--toc-width); padding: 42px 25px; background: var(--page); overflow-y: auto; transition: opacity .35s, transform .35s, visibility .35s; }
 .toc-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; padding-left: 16px; }
