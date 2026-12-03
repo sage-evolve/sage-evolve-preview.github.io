@@ -404,3 +404,21 @@ html[lang="en"] .compact-node { overflow-wrap: anywhere; }
   .site-header .brand { font-size: 1.125rem; }
   .toc-toggle { padding-inline: 8px; }
 }
+
+/* Allow academic English labels to wrap within the existing case players. */
+html[lang="en"] #math-demo .demo-interactive #math-player-panel,
+html[lang="en"] .reading-evolution-layout.demo-interactive #reading-panel { grid-template-rows: max-content minmax(0, 1fr); }
+html[lang="en"] #math-demo .math-evolution-layout .model-analysis { display: block; }
+html[lang="en"] #math-demo .analysis-heading { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+html[lang="en"] #math-demo .analysis-heading > span { white-space: normal; }
+html[lang="en"] #math-demo .analysis-heading h3 { order: 2; flex-basis: 100%; white-space: normal; overflow: visible; text-overflow: clip; }
+html[lang="en"] #math-demo .analysis-heading .reader-toggle { margin-left: auto; }
+html[lang="en"] #math-demo .math-evolution-layout #math-analysis-copy { margin-top: 5px; white-space: normal; overflow: visible; text-overflow: clip; }
+html[lang="en"] #math-demo .analysis-sources { margin-top: 4px; }
+html[lang="en"] .reading-analysis-heading { flex-wrap: wrap; padding-right: 0; }
+html[lang="en"] .reading-analysis-heading > span { padding-right: 130px; }
+html[lang="en"] .reading-evolution-layout .reading-stage-title { flex-basis: 100%; white-space: normal; overflow: visible; text-overflow: clip; }
+html[lang="en"] .reading-evolution-layout .reading-stage-subtitle { white-space: normal; overflow: visible; text-overflow: clip; }
+html[lang="en"] .reading-evolution-layout .reading-analysis-sources { flex-wrap: wrap; }
+html[lang="en"] .demo-interactive .reading-feedback-header { height: auto; min-height: 44px; }
+.book-source-note { margin-block: 12px; color: #61758f; font-size: .875rem; line-height: 1.7; }

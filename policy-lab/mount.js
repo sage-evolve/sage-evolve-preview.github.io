@@ -1,4 +1,5 @@
-import {mountStrategyLab} from './app.js?v=readable-node-caption-20261201';
+import {localizeInteractiveRoot} from '../interactive-i18n.js?v=interactive-en-20261203';
+import {mountStrategyLab} from './app.js?v=interactive-en-20261203';
 import {attachStrategyScroll} from './page-scroll.mjs?v=demo-playbar-20261201';
 const host=document.getElementById('policy-observatory');
 if(host){
@@ -7,7 +8,7 @@ if(host){
   if(landingOnPolicy)for(const event of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(event,()=>{landingInterrupted=true;},{once:true,capture:true,passive:true});
   const shadow=host.attachShadow({mode:'open'});
   const templateUrl=new URL('./template.html?v=readable-node-caption-20261201',import.meta.url);
-  const cssUrl=new URL('./styles.css?v=readable-node-caption-20261201',import.meta.url);
+  const cssUrl=new URL('./styles.css?v=interactive-en-20261203',import.meta.url);
   const template=await fetch(templateUrl).then(response=>{if(!response.ok)throw new Error('Strategy template unavailable');return response.text();});
   const stylesheet=document.createElement('link');stylesheet.rel='stylesheet';stylesheet.href=cssUrl.href;
   const cssReady=new Promise((resolve,reject)=>{stylesheet.onload=resolve;stylesheet.onerror=reject;});
@@ -21,6 +22,7 @@ if(host){
     onNodeChange(id){const url=new URL(location.href);if(id)url.searchParams.set('policy-node',id);else url.searchParams.delete('policy-node');history.replaceState(history.state,'',url);},
     onExpandedChange(expanded){document.body.classList.toggle('strategy-lab-expanded',expanded);pageScroll?.refresh();}
   });
+  localizeInteractiveRoot(shadow,()=>controller.refreshLabels());
   pageScroll=attachStrategyScroll({host,root:shadow,controller});
   host.dataset.ready='true';host.removeAttribute('aria-busy');
   // Restore explicit section links after the cover and asynchronous figures settle.

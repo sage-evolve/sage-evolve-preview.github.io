@@ -154,3 +154,8 @@
  .score-panel{top:60px}
  .scene-bottomline .legend{flex-shrink:1;min-width:0}
 }
+
+:host([lang="en"]) .phase-picker #progress-label { flex-wrap: wrap; white-space: normal; gap: 0 8px; }
+:host([lang="en"]) .scene-bottomline { flex-wrap: wrap; row-gap: 8px; }
+:host([lang="en"]) .scene-bottomline .legend { flex-wrap: wrap; flex-shrink: 1; }
+:host([lang="en"]) .node-detail h4 { overflow-wrap: anywhere; }

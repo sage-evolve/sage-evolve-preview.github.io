@@ -1,9 +1,10 @@
+import {onLanguageChange} from './i18n.js?v=bilingual-20261203';
 import { bookTree, bookSections, bookMeta } from './math-book-index.mjs?v=book-a-1';
 import { mountDemoTransport, createDemoReader } from './demo-interaction.js?v=shared-frame-1';
 import { textbookTree, evidence } from './math-case-data.mjs?v=expanded-directory-1';
 import { duration, clamp, snapshot, phaseTime, isMathNearMiss } from './math-evolution-timeline.mjs?v=math-feedback-1';
 import { mathEvolutionCases } from './math-evolution-data.mjs?v=math-feedback-1';
-import { mountFeedback } from './reading-feedback.js?v=shared-frame-1';
+import { mountFeedback } from './reading-feedback.js?v=interactive-en-20261203';
 
 const root = document.querySelector('#math-learning-case');
 const $ = selector => root.querySelector(selector);
@@ -187,7 +188,7 @@ async function openBookSection(id,trigger=tocButton) {
     if(request!==bookRequest || !detailReader.dialog.open)return;
     const previous=section.previous&&bookSections[section.previous],next=section.next&&bookSections[section.next];
     const content=document.createElement('article');content.className='book-reader-content';
-    content.innerHTML=`<div class="book-reader-toolbar"><button type="button" class="demo-reader-button" data-book-directory>返回完整目录</button><span>《随机过程导论》 · 原书第 2 版</span></div><h2>${escape(section.title)}</h2><div class="book-reader-body">${section.html}</div><nav class="book-section-navigation" aria-label="相邻教材章节">${previous?`<button type="button" data-book-section="${section.previous}"><span>上一节</span>${escape(previous.title)}</button>`:'<span></span>'}${next?`<button type="button" data-book-section="${section.next}"><span>下一节</span>${escape(next.title)}</button>`:''}</nav>`;
+    content.innerHTML=`<div class="book-reader-toolbar"><button type="button" class="demo-reader-button" data-book-directory>返回完整目录</button><span>《随机过程导论》 · 原书第 2 版</span></div><h2>${escape(section.title)}</h2><p class="book-source-note">以下为中文教材原文，保留原始语言与公式。</p><div class="book-reader-body" data-original-source lang="zh-CN">${section.html}</div><nav class="book-section-navigation" aria-label="相邻教材章节">${previous?`<button type="button" data-book-section="${section.previous}"><span>上一节</span>${escape(previous.title)}</button>`:'<span></span>'}${next?`<button type="button" data-book-section="${section.next}"><span>下一节</span>${escape(next.title)}</button>`:''}</nav>`;
     detailReader.show(section.title,content,trigger);
   } catch {
     if(request===bookRequest&&detailReader.dialog.open)detailReader.show(entry.title,`<p>暂时无法加载这一节，请重试。</p><button type="button" class="demo-reader-button" data-book-section="${id}">重新加载</button>`,trigger);
@@ -395,3 +396,5 @@ new IntersectionObserver(entries => {
 }, {threshold:[0,.1]}).observe(root);
 configure();
 updatePlayButton();
+
+onLanguageChange(() => requestAnimationFrame(proofGeometry));

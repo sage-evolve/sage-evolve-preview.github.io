@@ -327,6 +327,7 @@ const initial=byId.get(options.initialNode);
 if(initial){overview=false;select(initial.index,{manual:false,open:true});}
 autoplay.setForeground(!document.hidden);
 return {
+  refreshLabels(){placeTreeLabels();},
   scrollState(){return {index:current,length:nodes.length,overview,detailOpen,following,expanded};},
   followScroll(index){
     takeControl();overview=false;following=true;

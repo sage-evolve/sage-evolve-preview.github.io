@@ -1,3 +1,4 @@
+import {cloneOriginal, originalText} from './interactive-i18n.js?v=interactive-en-20261203';
 import { createDemoReader } from './demo-interaction.js?v=shared-frame-1';
 import { evolutionCases, evolutionPhases } from './reading-evolution-data.mjs?v=feedback-1';
 
@@ -28,10 +29,10 @@ export function mountFeedback(root, {
     if (review) onReview(Number(review.dataset.evolutionReview));
     const more = event.target.closest('[data-feedback-details]');
     if (more) {
-      const copy = body.querySelector('.reading-feedback-detail').cloneNode(true);
+      const copy = cloneOriginal(body.querySelector('.reading-feedback-detail'));
       copy.querySelector('[data-feedback-details]')?.remove();
       details.dialog.dataset.failure=aside.dataset.failure;
-      details.show(body.querySelector('.reading-feedback-current > span').textContent + ' · 反馈详情', copy, more);
+      details.show(originalText(body.querySelector('.reading-feedback-current > span')) + ' · 反馈详情', copy, more);
     }
   });
   let key = '';

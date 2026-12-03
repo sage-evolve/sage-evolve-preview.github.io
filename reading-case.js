@@ -1,8 +1,10 @@
+import {originalText} from './interactive-i18n.js?v=interactive-en-20261203';
+import {onLanguageChange} from './i18n.js?v=bilingual-20261203';
 import { mountDemoTransport } from './demo-interaction.js?v=shared-frame-1';
 import { documents, claims, getAnalysisSummary } from './reading-case-data.mjs?v=material-library-1';
 import { initMaterialLibrary } from './reading-materials.js?v=shared-frame-1';
 import { createEvolutionTimeline, evolutionCases, isNearMiss, retainedSources } from './reading-evolution-data.mjs?v=feedback-1';
-import { mountFeedback } from './reading-feedback.js?v=shared-frame-1';
+import { mountFeedback } from './reading-feedback.js?v=interactive-en-20261203';
 
 const root = document.querySelector('#reading-case');
 if (root) initReadingCase(root);
@@ -298,7 +300,7 @@ function initReadingCase(root) {
   function pause(user=true){playing=false;cancelAnimationFrame(frame);if(user)resumeWhenVisible=false;updatePlayButton();}
   function tick(now){if(!playing)return;seek(baseTime+(now-startClock)*playbackRate,{animate:true});if(elapsed>=duration){pause();return;}frame=requestAnimationFrame(tick);}
   function play(){if(elapsed>=duration)seek(0);selectionOverride=null;claimOverride=null;render(state);baseTime=elapsed;startClock=performance.now();playing=true;hasStarted=true;resumeWhenVisible=false;updatePlayButton();frame=requestAnimationFrame(tick);}
-  function selectDocument(id,index=null,trigger=null){pause();hasStarted=true;selectionOverride=id;claimOverride=index;render(state);paintProgress();updatePlayButton();$('.reading-case-live').textContent=`${docLabel(id)} 已选。${evidence.querySelector('.reading-evidence-verdict').textContent}`;materialLibrary?.open(id,trigger);}
+  function selectDocument(id,index=null,trigger=null){pause();hasStarted=true;selectionOverride=id;claimOverride=index;render(state);paintProgress();updatePlayButton();$('.reading-case-live').textContent=`${docLabel(id)} 已选。${originalText(evidence.querySelector('.reading-evidence-verdict'))}`;materialLibrary?.open(id,trigger);}
   function selectStage(index){if(index>furthestStage)return;pause();hasStarted=true;selectionOverride=null;claimOverride=null;cursor=-1;seek(index===0?0:index===4?duration:starts[index],{animate:true});updatePlayButton();}
   // Stop on wheel input itself; waiting for scroll lets autoplay overwrite it.
   board.addEventListener('wheel',event=>{
@@ -323,6 +325,7 @@ function initReadingCase(root) {
   document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){pause(false);resumeWhenVisible=true;}else if(!document.hidden&&inView&&resumeWhenVisible)play();});
   reducedMotion.addEventListener('change',()=>{if(reducedMotion.matches)pause();paintProgress();});
   materialLibrary=initMaterialLibrary(root,documents,()=>pause());
+  onLanguageChange(scheduleGeometry);
   seek(0);updatePlayButton();
 }
 function escapeText(value){return value.replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));}
