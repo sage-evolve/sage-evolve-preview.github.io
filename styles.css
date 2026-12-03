@@ -39,7 +39,12 @@ svg { display: block; }
 .site-header .brand > span { font-size: .875em; letter-spacing: var(--brand-tracking); }
 .brand-mark { width: var(--brand-mark-size, .77em); height: var(--brand-mark-size, .77em); flex-shrink: 0; mix-blend-mode: multiply; }
 .brand-hyphen { font-weight: 400; color: var(--blue); }
-.report-link { margin-left: auto; white-space: nowrap; font-size: .875rem; }
+.resource-links { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.resource-link { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 40px; border-radius: 5px; color: var(--ink); font-size: .875rem; white-space: nowrap; }
+.resource-link img { display: block; flex-shrink: 0; object-fit: contain; }
+.resource-link:hover { color: var(--blue); }
+.resource-link:hover img { opacity: .8; }
+.report-link { white-space: nowrap; font-size: .875rem; }
 .language-switch { display: inline-flex; align-items: center; flex-shrink: 0; gap: 2px; padding: 2px 4px; border: 1px solid var(--line); border-radius: 6px; font-size: .875rem; color: #8a98ad; }
 .language-switch button { min-width: 32px; min-height: 36px; padding: 4px; border: 0; border-radius: 3px; background: transparent; color: #6c7b92; }
 .language-switch button[aria-pressed="true"] { color: var(--blue); font-weight: 650; }
@@ -355,6 +360,7 @@ dialog > .button { width: 100%; margin-top: 28px; }
 }
 @media (max-width: 1280px) {
   .page-content { padding-inline: 0; }
+  .resource-links { margin-left: 0; }
   .toc-toggle { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 7px 13px; margin-left: auto; border: 1px solid var(--line); border-radius: 6px; background: transparent; font-size: .875rem; color: var(--blue); }
   .toc-toggle:hover { background: #edf3fc; }
   .report-link { margin-left: 0; }
@@ -396,13 +402,21 @@ html[lang="en"] .compact-node { overflow-wrap: anywhere; }
   .site-header .brand { gap: 5px; }
   .language-switch { gap: 0; padding-inline: 2px; }
   .language-switch button { min-width: 29px; }
-  .toc-toggle { padding-inline: 10px; }
+  .toc-toggle { min-width: 32px; padding-inline: 7px; font-size: 0; }
+  .toc-toggle::before { content: ''; display: block; width: 16px; height: 14px; background: linear-gradient(currentColor, currentColor) top / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 100% 1.5px no-repeat, linear-gradient(currentColor, currentColor) bottom / 100% 1.5px no-repeat; }
+  .resource-links { gap: 4px; }
+  .resource-link { width: 32px; }
   html[lang="en"] .compact-loop-map { grid-template-columns: 1fr; }
 }
+@media (max-width: 900px) {
+  .resource-link span { display: none; }
+}
 @media (max-width: 360px) {
-  .site-header .nav-shell { gap: 6px; padding-inline: 10px; }
-  .site-header .brand { font-size: 1.125rem; }
-  .toc-toggle { padding-inline: 8px; }
+  .site-header .nav-shell { gap: 6px; padding-inline: 8px; }
+  .site-header .brand { font-size: 1rem; gap: 4px; }
+  .site-header .brand-mark { width: 24px; height: 24px; }
+  .resource-links { gap: 2px; }
+  .resource-link { width: 28px; }
 }
 
 /* Allow academic English labels to wrap within the existing case players. */
