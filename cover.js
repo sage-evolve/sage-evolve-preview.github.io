@@ -9,7 +9,6 @@ import { advancePresentation, presentationFrame, coverTimeline, coverGroupFrame 
   const card = document.getElementById('intro-card');
   const canvas = document.getElementById('cover-canvas');
   const subtitle = document.getElementById('cover-subtitle');
-  const scrollHint = document.getElementById('cover-scroll-hint');
   const entryHint = document.getElementById('cover-entry-hint');
   const header = document.querySelector('.site-header');
   const brand = document.querySelector('.brand');
@@ -82,7 +81,7 @@ import { advancePresentation, presentationFrame, coverTimeline, coverGroupFrame 
       startTop: height / 2 + Math.max(64, Math.min(112, height * .1)),
       mainGap: width <= 600 ? 24 : 32,
       copyGap: width <= 600 ? 28 : 36,
-      handoffGap: 32 + (scrollHint.offsetHeight || 46) + 56,
+      handoffGap: 134,
       startSubtitleHeight, endSubtitleHeight,
       startWidth: width - 48,
       endWidth: copyRect.width,
@@ -370,21 +369,11 @@ import { advancePresentation, presentationFrame, coverTimeline, coverGroupFrame 
     canvas.dataset.mainGap = (frame.subtitleTop - frame.bottom).toFixed(2);
     canvas.dataset.copyGap = frame.copyGap.toFixed(2);
     document.body.classList.toggle('cover-opening', !(reducedMotion.matches ? coverPast : frame.menuVisible));
-    // Prose stays in normal document flow, exactly like the sections below.
-    // Only show the decorative cue while there is clear space below the subtitle.
-    const subtitleBottom = frame.subtitleTop + subtitle.getBoundingClientRect().height;
-    const hintSpace = Math.min(height, sceneLayout.copyDocumentTop - window.scrollY) - subtitleBottom;
-    const hintOpacity = reducedMotion.matches ? 0
-      : opacity * clamp((hintSpace - 112) / 48) * (1 - clamp(handoff / .12));
-    scrollHint.style.opacity = String(hintOpacity);
-    scrollHint.style.top = `${subtitleBottom + 32}px`;
-    scrollHint.style.left = `${frame.centerX}px`;
-    // Keep a clear cue throughout the reveal, then hand it to the subtitle cue.
-    // Incoming prose fading that cue out must not bring the entry cue back.
-    const hintReveal = reducedMotion.matches ? 0
-      : opacity * clamp((height - subtitleBottom - 112) / 48);
-    const entryHintOpacity = handoff > 0 || coverPast ? 0
-      : 1 - clamp((hintReveal - .6) / .4);
+    // Keep the bottom cue through the reveal, fading before prose reaches it.
+    const proseTop = sceneLayout.copyDocumentTop - window.scrollY;
+    const cueBottom = entryHint.offsetTop + entryHint.offsetHeight;
+    const entryHintOpacity = coverPast ? 0 : reducedMotion.matches ? 1
+      : clamp((proseTop - cueBottom) / 64);
     entryHint.style.opacity = String(entryHintOpacity);
     entryHint.style.visibility = entryHintOpacity > .01 ? 'visible' : 'hidden';
     return frame;

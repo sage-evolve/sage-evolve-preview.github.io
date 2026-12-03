@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="./overview-benchmarks.css?v=legend-rows-20261203">
   <script src="./i18n.js?v=bilingual-20261203" type="module"></script>
   <script src="./app.js?v=bilingual-20261203" type="module"></script>
-  <script src="./cover.js?v=continuous-scroll-cue-20261203" type="module"></script>
+  <script src="./cover.js?v=bottom-scroll-cue-only-20261203" type="module"></script>
   <script src="./observation-figures.js?v=bilingual-20261203" type="module"></script>
   <script src="./interactive-i18n.js?v=interactive-en-20261203" type="module"></script>
   <script src="./math-case.js?v=interactive-en-20261203" type="module"></script>
@@ -82,7 +82,7 @@
     <div class="intro-pin">
       <div class="intro-card" id="intro-card">
         <h1 id="hero-title" class="cover-sr">Sage Evolve</h1>
-        <p id="cover-instructions" class="cover-sr">向下滚动，书生粒子圆环收拢为 Sage Evolve 标题中的 o，副标题渐显。首屏底部的箭头提示向下浏览，点击可进入框架介绍。继续滚动，主标题缩小，主副标题跟随滚轮向上移出画面，离场后显示菜单栏；三段框架介绍随页面自然滚动。副标题下方的箭头提示继续向下浏览。向上滚动可还原。聚焦动画后按空格暂停或继续。</p>
+        <p id="cover-instructions" class="cover-sr">向下滚动，书生粒子圆环收拢为 Sage Evolve 标题中的 o，副标题渐显。首屏底部的箭头提示向下浏览，点击可进入框架介绍。继续滚动，主标题缩小，主副标题跟随滚轮向上移出画面，离场后显示菜单栏；三段框架介绍随页面自然滚动。向上滚动可还原。聚焦动画后按空格暂停或继续。</p>
         <canvas id="cover-canvas" role="img" tabindex="0" aria-describedby="cover-instructions" aria-label="书生粒子顺时针外环循环，随滚动逐渐呈现 Sage Evolve"></canvas>
         <a id="cover-entry-hint" class="cover-scroll-hint cover-entry-hint" href="#introduction" aria-label="向下浏览框架介绍">
           <svg viewBox="0 0 32 46" aria-hidden="true">
@@ -92,13 +92,6 @@
           </svg>
         </a>
         <p id="cover-subtitle" class="cover-subtitle" aria-hidden="true">让动态观测驱动模型自进化</p>
-        <div id="cover-scroll-hint" class="cover-scroll-hint" aria-hidden="true">
-          <svg viewBox="0 0 32 46" aria-hidden="true">
-            <path d="M5 6l11 10L27 6"/>
-            <path d="M5 18l11 10 11-10"/>
-            <path d="M5 30l11 10 11-10"/>
-          </svg>
-        </div>
       </div>
     </div>
   </section>
