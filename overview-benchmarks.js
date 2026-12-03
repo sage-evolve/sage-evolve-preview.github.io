@@ -1,3 +1,4 @@
+import { t, onLanguageChange } from './i18n.js?v=bilingual-20261203';
 import { models, benchmarks } from './overview-benchmarks-data.mjs?v=legend-rows-20261203';
 
 const root = document.querySelector('#overview-benchmarks');
@@ -41,7 +42,7 @@ if (root) {
       item.className = 'ov-legend-item';
       item.dataset.modelIndex = index;
       item.setAttribute('aria-pressed', 'false');
-      item.setAttribute('aria-label', `高亮 ${model.name} 在各项评测中的表现`);
+      item.setAttribute('aria-label', t(`高亮 ${model.name} 在各项评测中的表现`, `Highlight ${model.name} across evaluations`));
       const swatch = document.createElement('span');
       swatch.className = 'ov-swatch';
       swatch.style.setProperty('--ov-color', model.color);
@@ -127,7 +128,7 @@ if (root) {
       bar.tabIndex = index === 0 ? 0 : -1;
       bar.dataset.modelIndex = index;
       bar.dataset.score = benchmark.labels[index];
-      bar.setAttribute('aria-label', `${benchmark.title}，${model.name}，${benchmark.labels[index]} 分`);
+      bar.setAttribute('aria-label', t(`${benchmark.title}，${model.name}，${benchmark.labels[index]} 分`, `${benchmark.title}, ${model.name}, score ${benchmark.labels[index]}`));
       bar.style.setProperty('--ov-height', `${benchmark.values[index] / max * 100}%`);
       bar.style.setProperty('--ov-color', model.color);
       bar.style.setProperty('--ov-score-color', model.scoreColor);
@@ -155,6 +156,16 @@ if (root) {
     });
     panel.append(title, plot);
     grid.append(panel);
+  });
+
+  onLanguageChange(() => {
+    hideTooltip();
+    legendItems.forEach((item, index) => item.setAttribute('aria-label', t(`高亮 ${models[index].name} 在各项评测中的表现`, `Highlight ${models[index].name} across evaluations`)));
+    bars.forEach((bar, position) => {
+      const benchmark = benchmarks[Math.floor(position / models.length)];
+      const index = Number(bar.dataset.modelIndex);
+      bar.setAttribute('aria-label', t(`${benchmark.title}，${models[index].name}，${benchmark.labels[index]} 分`, `${benchmark.title}, ${models[index].name}, score ${benchmark.labels[index]}`));
+    });
   });
 
   root.addEventListener('keydown', event => { if (event.key === 'Escape') hideTooltip(); });

@@ -1,3 +1,4 @@
+import { t, onLanguageChange } from './i18n.js?v=bilingual-20261203';
 import { polarAngle, makeRoute, sampleTrip, HOLD_SECONDS, TRIP } from './cover-orbit-motion.mjs';
 import { advancePresentation, presentationFrame, coverTimeline, coverGroupFrame } from './cover-presentation-motion.mjs?v=fixed-subtitle-20261125';
 
@@ -266,16 +267,18 @@ import { advancePresentation, presentationFrame, coverTimeline, coverGroupFrame 
   }
 
   function describe() {
-    if (handoff > .01) return '主标题缩小，主副标题随滚轮同步上移；正文随页面自然滚动，标题离场后显示导航';
-    if (presentation.value > .997 && presentationTarget > .997) return 'Sage Evolve 标题，左侧静态书生 logo，旋转粒子圆环组成字母 o';
+    if (handoff > .01) return t("主标题缩小，主副标题随滚轮同步上移；正文随页面自然滚动，标题离场后显示导航", "The title shrinks and moves upward with the subtitle as you scroll; the body follows the natural page flow and navigation appears after the title exits.");
+    if (presentation.value > .997 && presentationTarget > .997) return t("Sage Evolve 标题，左侧静态书生 logo，旋转粒子圆环组成字母 o", "Sage Evolve title with the Shusheng logo on the left and a rotating particle ring forming the letter o.");
     if (presentation.value > .003 || presentationTarget > .003)
-      return `滚轮控制标题显现，进度 ${Math.round(presentation.value * 100)}%`;
-    if (!journey) return settledMode === 'word' ? 'Sage Evolve 字样' : '书生 logo，外环顺时针旋转';
-    if (journey.time < TRIP.out) return journey.automatic ? '书生粒子进入顺时针圆环'
-      : journey.target === 'word' ? '滚轮下滑，粒子进入顺时针圆环' : '滚轮上滑，粒子返回圆环';
-    if (journey.time < TRIP.out + TRIP.orbit) return '顺时针旋转四分之一圈';
-    return journey.target === 'word' ? '粒子汇聚为 Sage Evolve' : '粒子回流重组书生 logo';
+      return t(`滚轮控制标题显现，进度 ${Math.round(presentation.value * 100)}%`, `Scroll-controlled title reveal, ${Math.round(presentation.value * 100)}% complete`);
+    if (!journey) return settledMode === 'word' ? t("Sage Evolve 字样", "Sage Evolve wordmark") : t("书生 logo，外环顺时针旋转", "Shusheng logo with an outer ring rotating clockwise");
+    if (journey.time < TRIP.out) return journey.automatic ? t("书生粒子进入顺时针圆环", "Shusheng particles enter a clockwise ring")
+      : journey.target === 'word' ? t("滚轮下滑，粒子进入顺时针圆环", "Scroll down: particles enter a clockwise ring") : t("滚轮上滑，粒子返回圆环", "Scroll up: particles return to the ring");
+    if (journey.time < TRIP.out + TRIP.orbit) return t("顺时针旋转四分之一圈", "Rotating clockwise through a quarter turn");
+    return journey.target === 'word' ? t("粒子汇聚为 Sage Evolve", "Particles converge into Sage Evolve") : t("粒子回流重组书生 logo", "Particles return to reconstruct the Shusheng logo");
   }
+
+  onLanguageChange(() => { describedPhase = ''; canvas.setAttribute('aria-label', t('粒子动画：', 'Particle animation: ') + describe()); });
 
   function adhesionStrength() {
     if (!journey) return settledMode === 'logo' ? .6 : 0;
@@ -389,7 +392,7 @@ import { advancePresentation, presentationFrame, coverTimeline, coverGroupFrame 
     ctx.scale(frame.scale, frame.scale);
     ctx.translate(-width / 2, -height / 2);
     const phase = describe();
-    if (phase !== describedPhase) { canvas.setAttribute('aria-label', '粒子动画：' + phase); describedPhase = phase; }
+    if (phase !== describedPhase) { canvas.setAttribute('aria-label', t("粒子动画：", "Particle animation: ") + phase); describedPhase = phase; }
     const sourceRadius = Math.min(width * .34, height * .345, 360);
     const view = presentationFrame(presentation.value, width, height, sourceRadius, titleLayout);
     const radius = view.rx, scaleY = view.ry / view.rx;
@@ -526,6 +529,6 @@ import { advancePresentation, presentationFrame, coverTimeline, coverGroupFrame 
   new ResizeObserver(resize).observe(canvas); resize();
   const image = new Image();
   image.onload = () => initialize(sampleLogo(image));
-  image.onerror = () => { console.error('Unable to load the Shusheng logo.'); canvas.setAttribute('aria-label', '书生图像资源加载失败'); };
+  image.onerror = () => { console.error('Unable to load the Shusheng logo.'); canvas.setAttribute('aria-label', t("书生图像资源加载失败", "Unable to load the Shusheng image asset")); };
   image.src = new URL('./assets/shusheng-logo.png', import.meta.url).href;
 })();

@@ -1,3 +1,4 @@
+import { t, onLanguageChange } from './i18n.js?v=bilingual-20261203';
 import { stages, benchmarks } from './evolution-data.mjs?v=named-baseline-20261203';
 
 const grid = document.querySelector('#evolution-grid');
@@ -5,6 +6,8 @@ const ns = 'http://www.w3.org/2000/svg';
 const score = value => value.toFixed(2);
 let view = 'best';
 const chartViews = [];
+const stageLabel = stage => t(stage.label, stage.iteration === 0 ? stage.label : stage.iteration === 1 ? 'Compressed-data baseline' : `Iteration ${stage.iteration}`);
+const stageKey = stage => t(stage.key, stage.unnamed ? stage.key.replace('未命名版本（CSV ', 'Unnamed version (CSV column ').replace(' 列）', ')') : stage.key.replace('基线', 'baseline'));
 const element = (tag, className, text) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -51,7 +54,7 @@ for (const [index, benchmark] of benchmarks.entries()) {
   const y = value => bottom - (value - low) / (high - low) * (bottom - top);
   const svg = svgElement('svg', {
     class: 'evolution-plot', viewBox: `0 0 ${width} ${height}`, tabindex: 0,
-    role: 'group', 'aria-roledescription': '交互式阶梯折线图',
+    role: 'group', 'aria-roledescription': t('交互式阶梯折线图', 'Interactive step chart'),
   });
   const svgTitle = svgElement('title', {});
   svg.append(svgTitle);
@@ -93,10 +96,10 @@ for (const [index, benchmark] of benchmarks.entries()) {
   function show(iteration, announce = false) {
     active = iteration;
     const stage = stages[iteration];
-    const label = `${stage.label} · ${view === 'best' ? '最高 ' : ''}${score(values[iteration])} 分`;
+    const label = t(`${stage.label} · ${view === 'best' ? '最高 ' : ''}${score(values[iteration])} 分`, `${stageLabel(stage)} · ${view === 'best' ? 'Best: ' : ''}${score(values[iteration])}`);
     const details = view === 'best'
-      ? [element('span', '', `本轮实际：${score(rawValues[iteration])} 分`)]
-      : [element('span', '', stage.key)];
+      ? [element('span', '', t(`本轮实际：${score(rawValues[iteration])} 分`, `This iteration: ${score(rawValues[iteration])}`))]
+      : [element('span', '', stageKey(stage))];
     tooltip.replaceChildren(element('strong', '', label), ...details);
     tooltip.hidden = false;
     guide.setAttribute('x1', x(iteration));
@@ -135,14 +138,15 @@ for (const [index, benchmark] of benchmarks.entries()) {
     announcement.textContent = '';
     values = view === 'best' ? bestValues : rawValues;
     const latest = values.at(-1);
-    const label = view === 'best' ? '历轮最高' : '每轮实际';
+    const label = view === 'best' ? t('历轮最高', 'Best so far') : t('每轮实际', 'Per-iteration score');
     const difference = latest - base;
     gain.textContent = `${difference >= 0 ? '+' : '−'}${score(Math.abs(difference))}`;
-    gain.title = `${label}相对 ${stages[0].label} 的变化`;
+    gain.title = t(`${label}相对 ${stages[0].label} 的变化`, `${label}: change relative to ${stageLabel(stages[0])}`);
     line.setAttribute('d', values.map((value, iteration) => iteration === 0 ? `M${x(0)} ${y(value)}` : `H${x(iteration)}V${y(value)}`).join(''));
     dots.forEach((dot, iteration) => dot.setAttribute('cy', y(values[iteration])));
-    svgTitle.textContent = `${name} ${label}表现曲线`;
-    svg.setAttribute('aria-label', `${name}，${label}视图：${stages[0].label} ${score(base)}，迭代 ${lastIteration} ${score(latest)}。左右方向键查看各轮得分，Home 和 End 查看首尾。`);
+    svgTitle.textContent = t(`${name} ${label}表现曲线`, `${name}: ${label}`);
+    svg.setAttribute('aria-roledescription', t('交互式阶梯折线图', 'Interactive step chart'));
+    svg.setAttribute('aria-label', t(`${name}，${label}视图：${stages[0].label} ${score(base)}，迭代 ${lastIteration} ${score(latest)}。左右方向键查看各轮得分，Home 和 End 查看首尾。`, `${name}, ${label}: ${stageLabel(stages[0])} ${score(base)}, iteration ${lastIteration} ${score(latest)}. Use Left and Right to inspect scores; Home and End jump to the first and last iterations.`));
   }
   article.append(svg, tooltip, announcement);
   grid.append(article);
@@ -151,12 +155,17 @@ for (const [index, benchmark] of benchmarks.entries()) {
 }
 
 const viewToggle = document.querySelector('#evolution-view-toggle');
-viewToggle.addEventListener('click', () => {
-  view = view === 'best' ? 'raw' : 'best';
+function updateEvolutionLanguage() {
   const raw = view === 'raw';
   viewToggle.setAttribute('aria-pressed', String(raw));
-  viewToggle.textContent = raw ? '查看历轮最高' : '查看每轮表现';
-  viewToggle.setAttribute('aria-label', raw ? '显示历轮最高表现' : '显示每轮实际表现');
-  document.querySelector('#evolution-legend-label').textContent = raw ? '每轮实际得分' : '历轮最高';
+  viewToggle.textContent = raw ? t('查看历轮最高', 'Show best so far') : t('查看每轮表现', 'Show each iteration');
+  viewToggle.setAttribute('aria-label', raw ? t('显示历轮最高表现', 'Show best performance so far') : t('显示每轮实际表现', 'Show actual performance at each iteration'));
+  document.querySelector('#evolution-legend-label').textContent = raw ? t('每轮实际得分', 'Per-iteration score') : t('历轮最高', 'Best so far');
   chartViews.forEach(update => update());
+}
+viewToggle.addEventListener('click', () => {
+  view = view === 'best' ? 'raw' : 'best';
+  updateEvolutionLanguage();
 });
+onLanguageChange(updateEvolutionLanguage);
+updateEvolutionLanguage();

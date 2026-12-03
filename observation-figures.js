@@ -1,3 +1,4 @@
+import { t, onLanguageChange } from './i18n.js?v=bilingual-20261203';
 import { observationVersions } from './observation-data.mjs?v=observation-clean-20261125';
 
 const story = document.querySelector('#observation');
@@ -23,6 +24,7 @@ for (const level of [.2, .4, .6, .8, 1]) {
 }
 const labelPositions = [[210,20,'middle'],[360,139,'start'],[299,330,'start'],[121,330,'end'],[60,139,'end']];
 const axisNames = ['覆盖全面性', '区分度', '场景真实性', '题目挑战性', '多样性'];
+const axisNamesEn = ['Coverage', 'Discrimination', 'Authenticity', 'Task difficulty', 'Diversity'];
 axisNames.forEach((name, i) => {
   const [x, y] = point(i, 1);
   radar.append(svg('line', { x1:210, y1:180, x2:x, y2:y, class:'observation-radar-axis' }));
@@ -70,9 +72,7 @@ function selectVersion(index, immediate = false) {
   story.dataset.version = version.id;
   story.querySelector('#observation-version').textContent = version.id;
   story.querySelector('#observation-radar-version').textContent = version.id;
-  matrix.setAttribute('aria-label', version.id + ' 能力观测矩阵，颜色由浅至深表示题少到题多。');
-  radar.setAttribute('aria-label', version.id + ' 五维观测雷达图：' + axisNames.join('、') + '。');
-  story.querySelector('#observation-announcement').textContent = version.id + ' 观测版本。雷达图与矩阵同步更新。';
+  updateObservationLanguage();
   if (immediate || reducedMotion.matches) {
     paint([...version.profile], version.colors.map(color => [...color]));
     animation = null;
@@ -254,3 +254,13 @@ new ResizeObserver(scheduleViewport).observe(content);
 setFocused(false);
 selectVersion(0, true);
 scheduleViewport();
+
+function updateObservationLanguage() {
+  const id = observationVersions[currentVersion].id;
+  radar.setAttribute('viewBox', t('0 0 420 350', '-40 0 520 350'));
+  radar.querySelectorAll('.observation-radar-label').forEach((node, index) => { node.textContent = t(axisNames[index], axisNamesEn[index]); });
+  matrix.setAttribute('aria-label', t(id + ' 能力观测矩阵，颜色由浅至深表示题少到题多。', id + ' capability observation matrix. Lighter to darker colors indicate fewer to more tasks.'));
+  radar.setAttribute('aria-label', t(id + ' 五维观测雷达图：' + axisNames.join('、') + '。', id + ' five-dimensional observation radar: ' + axisNamesEn.join(', ') + '.'));
+  story.querySelector('#observation-announcement').textContent = t(id + ' 观测版本。雷达图与矩阵同步更新。', 'Observation version ' + id + '. Radar and matrix updated together.');
+}
+onLanguageChange(() => { resetFocus(); updateObservationLanguage(); });

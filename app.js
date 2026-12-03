@@ -1,3 +1,4 @@
+import { t, onLanguageChange } from './i18n.js?v=bilingual-20261203';
 import { demos } from './content.js';
 
 const steps = [
@@ -40,7 +41,7 @@ for (let i=0;i<2;i++) {
   loop.className=`compact-loop ${i===0?'compact-model':'compact-observation'}`;
   const header=document.createElement('div');header.className='compact-loop-header';
   const icon=document.createElement('span');icon.className='compact-orbit';icon.setAttribute('aria-hidden','true');icon.textContent='◎';
-  const title=document.createElement('strong');title.textContent=i===0?'模型优化循环':'动态观测循环';
+  const title=document.createElement('strong');title.textContent=i===0?t('模型优化循环','Model optimization loop'):t('动态观测循环','Dynamic observation loop');
   header.append(icon,title);loop.append(header);compactMap.append(loop);
 }
 const compactLoops=[...compactMap.children];
@@ -129,9 +130,9 @@ function setPlaying(value){
   engine.classList.toggle('is-playing',playing&&inView);
   const toggle=document.querySelector('#play-toggle');
   toggle.setAttribute('aria-pressed',String(playing));
-  toggle.setAttribute('aria-label',playing?'暂停双循环动画':'播放双循环动画');
+  toggle.setAttribute('aria-label',playing?t('暂停双循环动画','Pause dual-loop animation'):t('播放双循环动画','Play dual-loop animation'));
   document.querySelector('#play-icon').textContent=playing?'Ⅱ':'▷';
-  document.querySelector('#play-label').textContent=playing?'暂停':'播放';
+  document.querySelector('#play-label').textContent=playing?t('暂停','Pause'):t('播放','Play');
   reconcileAnimation();
 }
 
@@ -175,7 +176,7 @@ document.querySelector('#engine-reset').addEventListener('click',()=>{setPlaying
 document.querySelector('#speed-toggle').addEventListener('click',event=>{
   speed=speed===1?1.5:speed===1.5?2:1;
   event.currentTarget.textContent=`${speed}×`;
-  event.currentTarget.setAttribute('aria-label',`切换动画速度，当前 ${speed} 倍速`);
+  event.currentTarget.setAttribute('aria-label',t(`切换动画速度，当前 ${speed} 倍速`, `Change animation speed; currently ${speed}×`));
 });
 new IntersectionObserver(entries=>{inView=entries[0].isIntersecting;engine.classList.toggle('is-playing',playing&&inView);reconcileAnimation();},{threshold:.15}).observe(engine);
 reduceMotion.addEventListener('change',()=>{if(reduceMotion.matches)setPlaying(false);});
@@ -266,3 +267,22 @@ window.addEventListener('scroll',scheduleToc,{passive:true});
 window.addEventListener('resize',scheduleToc);
 window.addEventListener('hashchange',scheduleToc);
 updateToc();
+
+const stepLabelsEn = ['Diagnosis', 'Experiment design', 'Data construction', 'Model training', 'Validation', 'Coverage diagnosis', 'Capability discovery', 'Difficulty scaling', 'Observation update', 'Gap feedback'];
+function updateEngineLanguage() {
+  compactLoops.forEach((loop, index) => {
+    loop.querySelector('strong').textContent = index === 0 ? t('模型优化循环', 'Model optimization loop') : t('动态观测循环', 'Dynamic observation loop');
+  });
+  nodes.forEach((node, index) => {
+    const label = t(steps[index].label, stepLabelsEn[index]);
+    const loop = index < 5 ? t('模型优化', 'Model optimization') : t('动态观测', 'Dynamic observation');
+    node.querySelector('text').textContent = label;
+    node.setAttribute('aria-label', `${loop}: ${label}`);
+    compactButtons[index].textContent = label;
+    compactButtons[index].setAttribute('aria-label', `${loop}: ${label}`);
+  });
+  document.querySelector('#speed-toggle').setAttribute('aria-label', t(`切换动画速度，当前 ${speed} 倍速`, `Change animation speed; currently ${speed}×`));
+  setPlaying(playing);
+}
+onLanguageChange(updateEngineLanguage);
+updateEngineLanguage();

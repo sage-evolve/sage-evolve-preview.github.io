@@ -40,6 +40,10 @@ svg { display: block; }
 .brand-mark { width: var(--brand-mark-size, .77em); height: var(--brand-mark-size, .77em); flex-shrink: 0; mix-blend-mode: multiply; }
 .brand-hyphen { font-weight: 400; color: var(--blue); }
 .report-link { margin-left: auto; white-space: nowrap; font-size: .875rem; }
+.language-switch { display: inline-flex; align-items: center; flex-shrink: 0; gap: 2px; padding: 2px 4px; border: 1px solid var(--line); border-radius: 6px; font-size: .875rem; color: #8a98ad; }
+.language-switch button { min-width: 32px; min-height: 36px; padding: 4px; border: 0; border-radius: 3px; background: transparent; color: #6c7b92; }
+.language-switch button[aria-pressed="true"] { color: var(--blue); font-weight: 650; }
+.language-switch button:hover { background: #edf3fc; color: var(--blue); }
 .page-content { position: relative; z-index: 2; padding-inline: var(--toc-width); margin-top: calc(-1 * var(--introduction-overlap, 0px)); }
 .page-toc { position: fixed; z-index: 20; inset: var(--header-height) auto 0 0; width: var(--toc-width); padding: 42px 25px; background: var(--page); overflow-y: auto; transition: opacity .35s, transform .35s, visibility .35s; }
 .toc-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; padding-left: 16px; }
@@ -375,4 +379,28 @@ dialog > .button { width: 100%; margin-top: 28px; }
   .cover-entry-hint { display: grid; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .button:hover { transform: none; }
+}
+
+/* English labels share the same figures and geometry as the Chinese view. */
+html[lang="en"] .cover-subtitle { font-size: clamp(1.25rem, 2.65vw, 2.4rem); letter-spacing: .015em; }
+html[lang="en"] .diagram-node .node-title { font-size: 15px; }
+html[lang="en"] .center-title { font-size: 21px; }
+html[lang="en"] .observation-radar { overflow: hidden; }
+html[lang="en"] .compact-loop-header strong { white-space: normal; }
+html[lang="en"] .compact-node { overflow-wrap: anywhere; }
+@media (max-width: 700px) {
+  html[lang="en"] .observation-radar-label { font-size: 16px; }
+}
+@media (max-width: 600px) {
+  .site-header .nav-shell { gap: 10px; padding-inline: 12px; }
+  .site-header .brand { gap: 5px; }
+  .language-switch { gap: 0; padding-inline: 2px; }
+  .language-switch button { min-width: 29px; }
+  .toc-toggle { padding-inline: 10px; }
+  html[lang="en"] .compact-loop-map { grid-template-columns: 1fr; }
+}
+@media (max-width: 360px) {
+  .site-header .nav-shell { gap: 6px; padding-inline: 10px; }
+  .site-header .brand { font-size: 1.125rem; }
+  .toc-toggle { padding-inline: 8px; }
 }
