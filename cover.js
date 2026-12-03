@@ -379,6 +379,14 @@ import { advancePresentation, presentationFrame, coverTimeline, coverGroupFrame 
     scrollHint.style.opacity = String(hintOpacity);
     scrollHint.style.top = `${subtitleBottom + 32}px`;
     scrollHint.style.left = `${frame.centerX}px`;
+    // Keep a clear cue throughout the reveal, then hand it to the subtitle cue.
+    // Incoming prose fading that cue out must not bring the entry cue back.
+    const hintReveal = reducedMotion.matches ? 0
+      : opacity * clamp((height - subtitleBottom - 112) / 48);
+    const entryHintOpacity = handoff > 0 || coverPast ? 0
+      : 1 - clamp((hintReveal - .6) / .4);
+    entryHint.style.opacity = String(entryHintOpacity);
+    entryHint.style.visibility = entryHintOpacity > .01 ? 'visible' : 'hidden';
     return frame;
   }
 
@@ -475,9 +483,6 @@ import { advancePresentation, presentationFrame, coverTimeline, coverGroupFrame 
     const rect = shell.getBoundingClientRect();
     const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 84;
     const visible = rect.bottom > 0 && rect.top < window.innerHeight;
-    const entryHintOpacity = 1 - clamp(-rect.top / Math.max(160, height * .25));
-    entryHint.style.opacity = String(entryHintOpacity);
-    entryHint.style.visibility = entryHintOpacity > .01 ? 'visible' : 'hidden';
     coverPast = rect.bottom <= headerHeight + 40;
     card.inert = !visible;
     card.setAttribute('aria-hidden', String(!visible));
