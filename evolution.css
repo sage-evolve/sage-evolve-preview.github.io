@@ -1,6 +1,5 @@
-.evolution { background: var(--page); }
-.evolution-heading { margin-bottom: 28px; }
-.evolution-eyebrow { margin-bottom: 12px; font-size: .875rem; color: var(--blue-bright); letter-spacing: .12em; }
+.evolution { margin-top: 32px; }
+.evolution-intro { margin: 0 0 24px; }
 .evolution-view-toggle { flex-shrink: 0; min-height: 44px; padding: 10px 18px; border: 1px solid #c9d8e8; border-radius: 7px; background: white; color: var(--blue); font-size: .875rem; transition: background .2s, border-color .2s; }
 .evolution-view-toggle:hover { background: #edf4fb; border-color: #98b6d3; }
 .evolution-view-toggle[aria-pressed="true"] { background: #edf4fb; border-color: #98b6d3; }
@@ -40,5 +39,4 @@
 @media (max-width: 640px) {
   .evolution-grid { grid-template-columns: minmax(0, 1fr); gap: 32px; padding: 24px 20px; }
   .evolution-key { align-items: flex-start; flex-direction: column; gap: 12px; }
-  .evolution-heading h2 { font-size: 1.75rem; }
 }

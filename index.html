@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="./math-evolution.css?v=failure-red-1">
   <link rel="stylesheet" href="./demo-interaction.css?v=book-a-1">
   <link rel="stylesheet" href="./reading-materials.css?v=material-cards-2">
-  <link rel="stylesheet" href="./evolution.css?v=clean-copy-20261127">
+  <link rel="stylesheet" href="./evolution.css?v=policy-continuation-20261203">
   <link rel="stylesheet" href="./policy-integration.css?v=strategy-lab-20261201">
   <link rel="stylesheet" href="./comparison.css?v=reference-models-gray-20261130">
   <link rel="stylesheet" href="./overview-benchmarks.css?v=legend-rows-20261203">
@@ -51,7 +51,6 @@
       <a class="toc-link" href="#mechanism">双循环机制</a>
       <a class="toc-link" href="#observation">动态观测</a>
       <a class="toc-link" href="#policy-exploration">策略探索</a>
-      <a class="toc-link" href="#evolution">能力演进</a>
       <div class="toc-group">
         <a class="toc-link" href="#demos">任务案例</a>
         <div class="toc-subnav" role="group" aria-label="任务案例子目录">
@@ -186,22 +185,15 @@
         </div></div>
         <div id="policy-observatory" class="strategy-lab-host" aria-label="策略探索实验全景" aria-busy="true"></div>
         <p class="policy-integration-note">模块内滚动回放 · 移出可继续浏览页面 · 点击节点追溯经验</p>
-      </div>
-    </section>
-
-    <section id="evolution" class="evolution section-pad" aria-labelledby="evolution-title">
-      <div class="container">
-        <div class="section-heading evolution-heading">
-          <div>
-            <h2 id="evolution-title">追踪每一轮能力变化。</h2>
+        <div id="evolution" class="evolution" role="group" aria-label="各项基准的迭代表现" aria-describedby="evolution-intro">
+          <p id="evolution-intro" class="section-intro evolution-intro">实验经验能否转化为能力提升，需要在持续评测中验证。以下以 Base 为起点，追踪多项基准随训练迭代的表现，观察能力提升的幅度与稳定性。</p>
+          <div class="evolution-key">
+            <div class="evolution-legend" aria-label="图例"><span><i class="evolution-legend-blue" aria-hidden="true"></i><span id="evolution-legend-label">历轮最高</span></span><span><i class="evolution-legend-base" aria-hidden="true"></i>Base 起点</span></div>
+            <button type="button" id="evolution-view-toggle" class="evolution-view-toggle" aria-label="显示每轮实际表现" aria-pressed="false" aria-controls="evolution-grid">查看每轮表现</button>
           </div>
+          <div class="evolution-grid" id="evolution-grid"></div>
+          <noscript><p class="evolution-note">请开启 JavaScript 以查看八项基准的迭代曲线。</p></noscript>
         </div>
-        <div class="evolution-key">
-          <div class="evolution-legend" aria-label="图例"><span><i class="evolution-legend-blue" aria-hidden="true"></i><span id="evolution-legend-label">历轮最高</span></span><span><i class="evolution-legend-base" aria-hidden="true"></i>Base 起点</span></div>
-          <button type="button" id="evolution-view-toggle" class="evolution-view-toggle" aria-label="显示每轮实际表现" aria-pressed="false" aria-controls="evolution-grid">查看每轮表现</button>
-        </div>
-        <div class="evolution-grid" id="evolution-grid"></div>
-        <noscript><p class="evolution-note">请开启 JavaScript 以查看八项基准的迭代曲线。</p></noscript>
       </div>
     </section>
 
