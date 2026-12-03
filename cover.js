@@ -9,6 +9,7 @@ import { advancePresentation, presentationFrame, coverTimeline, coverGroupFrame 
   const canvas = document.getElementById('cover-canvas');
   const subtitle = document.getElementById('cover-subtitle');
   const scrollHint = document.getElementById('cover-scroll-hint');
+  const entryHint = document.getElementById('cover-entry-hint');
   const header = document.querySelector('.site-header');
   const brand = document.querySelector('.brand');
   const brandTheme = getComputedStyle(document.documentElement);
@@ -471,6 +472,9 @@ import { advancePresentation, presentationFrame, coverTimeline, coverGroupFrame 
     const rect = shell.getBoundingClientRect();
     const headerHeight = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 84;
     const visible = rect.bottom > 0 && rect.top < window.innerHeight;
+    const entryHintOpacity = 1 - clamp(-rect.top / Math.max(160, height * .25));
+    entryHint.style.opacity = String(entryHintOpacity);
+    entryHint.style.visibility = entryHintOpacity > .01 ? 'visible' : 'hidden';
     coverPast = rect.bottom <= headerHeight + 40;
     card.inert = !visible;
     card.setAttribute('aria-hidden', String(!visible));

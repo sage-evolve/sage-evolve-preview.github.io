@@ -69,6 +69,13 @@ svg { display: block; }
 .cover-scroll-hint path { opacity: .25; animation: cover-chevron-pulse 2s ease-in-out infinite; }
 .cover-scroll-hint path:nth-child(2) { animation-delay: .18s; }
 .cover-scroll-hint path:nth-child(3) { animation-delay: .36s; }
+.cover-entry-hint { bottom: calc(clamp(24px, 4svh, 48px) + env(safe-area-inset-bottom, 0px)); z-index: 1; display: grid; place-items: center; width: 56px; height: 64px; color: #5676a3; opacity: 1; pointer-events: auto; border-radius: 12px; }
+.cover-entry-hint svg { animation: cover-scroll-nudge 2s ease-in-out infinite; }
+.cover-entry-hint:hover { color: var(--blue); }
+@keyframes cover-scroll-nudge {
+  0%, 100% { transform: translateY(-4px); }
+  50% { transform: translateY(4px); }
+}
 @keyframes cover-chevron-pulse {
   0%, 70%, 100% { opacity: .25; }
   35% { opacity: 1; }
@@ -365,6 +372,7 @@ dialog > .button { width: 100%; margin-top: 28px; }
   .page-content { margin-top: 0; }
   .research-introduction { padding-top: 72px; }
   .cover-scroll-hint { display: none; }
+  .cover-entry-hint { display: grid; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .button:hover { transform: none; }
 }
