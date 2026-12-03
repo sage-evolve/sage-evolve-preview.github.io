@@ -1,8 +1,8 @@
 /* Native math workbench. Styles, variables and icon symbols are isolated from the host page. */
 .math-case-section{padding-block:var(--section-padding)}.math-case-section>.container>.section-heading{display:block;margin-bottom:24px}
 #math-demo{container:math-layout / inline-size;--ink:#20334f;--blue:#365f97;--muted:#617995;--line:#dce5f1;--green:#3f8576;--surface:#fff;--window-height:340px;--workspace-height:380px;--e1:#4778b6;--e2:#b48036;--e3:#8271b0;color:var(--ink);font-family:var(--sans);min-width:0}
-#math-demo .math-case-heading h3{margin:0;color:#345b8e;font-size:1.875rem;line-height:1.5;font-weight:550;letter-spacing:-.035em}
-#math-demo .math-case-background{margin:12px 0 22px;color:#5c728f;font-size:1.0625rem;line-height:1.9}
+#math-demo .math-case-heading h3{margin:0;color:#000;font-size:1.875rem;line-height:1.5;font-weight:550;letter-spacing:-.035em}
+#math-demo .math-case-background{margin:12px 0 22px;color:#000;font-size:1.0625rem;line-height:1.9}
 #math-demo .math-case-background a{text-decoration:underline;text-decoration-color:#bdcfe7;text-underline-offset:4px}
 #math-demo .math-noscript{padding:12px 0;color:#617997}
 @media(max-width:600px){#math-demo .math-case-heading h3{font-size:1.625rem}#math-demo .math-case-background{font-size:1rem;margin-bottom:18px}.math-case-section>.container>.section-heading{margin-bottom:20px}}
